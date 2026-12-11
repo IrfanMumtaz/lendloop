@@ -1,0 +1,40 @@
+{
+  "project": "lendloop",
+  "provider": "trello",
+  "trello_board_id": "6b1bc69ba3864a6fc74c98dc",
+  "trello_board_name": "Interview Board",
+  "trello_board_url": "https://trello.com/b/okklYKJh/interview-board",
+  "trello_lists": {
+    "PO": "6b1bc9172d404dc84b7231c0",
+    "BA": "6b1bc91882a1c89f826b87cd",
+    "UI/UX": "6b1bc919f1db11685d2f8c36",
+    "Solution Architect": "6b1bc91a600dbdb7ba153760",
+    "Knowledge Base Writer": "6b1bc91bf3ea74d195819ced",
+    "Senior Developer": "6b1bc91c5185838b54fd844a",
+    "Code Analyst": "6b1bc91d9542713e22410097",
+    "Test Scenario Writer": "6b1bc91e41255cb581bf43cc",
+    "Automated QA": "6b1bc92045a9ec858297654e",
+    "PO Tester": "6b1bc921e67206cbacec76f2",
+    "Deploy": "6b1bc9223971fa8d61635f50",
+    "Human": "6b1bc923b5dfe08df535d5fe",
+    "Done": "6b1bc924ff152710f51ebd14"
+  },
+  "max_active_agents": 1,
+  "bounce_cap": 3,
+  "max_dispatches_per_run": 10,
+  "stages": null,
+  "skip_stages": [],
+  "models": {},
+  "knowledge_base": "knowledge-base",
+  "design_workspace": ".sdlc/design-workspace",
+  "chrome_path": null,
+  "repositories": {},
+  "development_branch": null,
+  "developer_review": true,
+  "ui_ux_mode": "ask",
+  "design_skill": "impeccable:impeccable",
+  "viewports": [
+    "desktop",
+    "mobile"
+  ]
+}
