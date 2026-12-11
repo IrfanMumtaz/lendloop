@@ -3,23 +3,28 @@
   "product": {
     "overview": {
       "file": "product/overview.md",
-      "status": "template"
+      "status": "written",
+      "updated": "2026-12-11"
     },
     "users-and-personas": {
       "file": "product/users-and-personas.md",
-      "status": "template"
+      "status": "written",
+      "updated": "2026-12-11"
     },
     "capabilities": {
       "file": "product/capabilities.md",
-      "status": "template"
+      "status": "written",
+      "updated": "2026-12-11"
     },
     "domain-glossary": {
       "file": "product/domain-glossary.md",
-      "status": "template"
+      "status": "written",
+      "updated": "2026-12-11"
     },
     "business-rules": {
       "file": "product/business-rules.md",
-      "status": "template"
+      "status": "written",
+      "updated": "2026-12-11"
     }
   },
   "architecture": {
@@ -33,11 +38,13 @@
     },
     "data-model": {
       "file": "architecture/data-model.md",
-      "status": "template"
+      "status": "written",
+      "updated": "2026-12-11"
     },
     "tech-stack": {
       "file": "architecture/tech-stack.md",
-      "status": "template"
+      "status": "written",
+      "updated": "2026-12-11"
     }
   },
   "patterns": {
