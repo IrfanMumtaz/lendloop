@@ -15,15 +15,17 @@ LendLoop is a neighborhood tool-lending board, built as a demo/assessment projec
 ## Goals
 - Let Visitors see every listing on the board with its availability status (name, category, photo; no owner details) and invite them to sign in. Showing every listing, not only available ones, goes beyond the brief at the user's request (BR-6).
 - Let Neighbors:
+  - set a display name at first sign-in, and change it later;
   - create, edit and delete their own listings;
   - send borrow requests for a date range;
   - approve or decline requests on their own listings;
+  - see all their loans, as lender or borrower, in a Loans view;
   - cancel a Pending request they sent (reason optional);
   - cancel an Active loan as lender or borrower at any time until it is returned (reason required);
   - mark a loan of their own listing returned, from the loan's start date.
 - Keep lenders and borrowers informed automatically. Every notification goes out by email and as a logged mock notification (a log stored in LendLoop that Admins can see):
   - a request notification for request and loan events, to the recipients in BR-34;
-  - one overdue reminder to the borrower of each overdue loan, sent by a daily run.
+  - one overdue reminder to the borrower of each overdue loan, sent by the daily overdue run (BR-37).
 - Let Admins moderate the board:
   - remove any listing;
   - see all loans and all requests;
@@ -31,15 +33,14 @@ LendLoop is a neighborhood tool-lending board, built as a demo/assessment projec
   - mark and unmark Trusted Lenders, whose listings come first in signed-in browsing;
   - block and unblock Neighbors;
   - see and retry failed runs.
-
-  The Admin area states that all dates use UTC.
 - Let Admins manage the Admin team: invite new Admins by email, cancel or release invitations, and deactivate or reactivate other Admins.
 - Enforce the two roles (Admin and Neighbor), their statuses and ownership on the server, not only in the interface (BR-3).
+- Keep every date and time in UTC, show times in each viewer's local timezone, and show date ranges as the same calendar days to everyone (BR-16).
 - Make the automation secure and reliable:
-  - signed payloads in both directions;
+  - every call signed and checked in both directions; replies are not signed (BR-38);
   - no secrets in code or exported workflows;
-  - no duplicate records, reminders, emails or log entries on retry;
-  - failed runs, including failed invitation emails, are retried automatically up to 3 times and then shown to Admins, so nothing fails silently.
+  - no duplicate records, reminders or log entries on retry; an email is resent only in the rare case in BR-40;
+  - failed runs, including failed invitation emails and a missed daily overdue run (BR-37), are retried automatically up to 3 times and then shown to Admins, so nothing fails silently.
 - (Bonus) Show recent automation activity on each loan, e.g. "Reminder sent 2 days ago".
 
 ## Non-goals
@@ -69,6 +70,8 @@ LendLoop is a neighborhood tool-lending board, built as a demo/assessment projec
   - failures that are visible, not silent.
 - These additions also work and can be shown in a demo:
   - tool photos;
+  - display names;
+  - the Loans view;
   - Trusted Lender ordering;
   - Admin invitations by email, with cancel and release;
   - Admin deactivation and reactivation;

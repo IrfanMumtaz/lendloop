@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LendLoop style guide</title>
+<style>
+:root{
+  --bg:#FFFFFF; --surface-subtle:#F6F8FA; --surface-muted:#EEF1F4;
+  --border:#D8DEE4; --border-strong:#8C959F;
+  --ink:#1F2328; --ink-muted:#59636E; --ink-subtle:#6E7781;
+  --accent:#0B6E63; --accent-hover:#095A51; --accent-active:#074A43; --accent-subtle:#E6F4F1; --accent-ink:#0B5E55;
+  --success:#1F7A3A; --success-bg:#E8F5EC;
+  --warning:#7A4F00; --warning-bg:#FFF4D6; --warning-border:#E8C268;
+  --danger:#B42318; --danger-hover:#9A1D14; --danger-bg:#FDECEA;
+  --info:#1F5FBF; --info-bg:#EAF1FC;
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r-sm:4px; --r-md:6px; --r-lg:8px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  --shadow-overlay:0 8px 24px rgba(31,35,40,.12),0 2px 6px rgba(31,35,40,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.5 var(--font);font-variant-numeric:tabular-nums}
+.table-wrap,.tabs{scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
+.table-wrap::-webkit-scrollbar,.tabs::-webkit-scrollbar{height:8px}
+.table-wrap::-webkit-scrollbar-thumb,.tabs::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:999px}
+::selection{background:#BFE3DC;color:var(--ink)}
+a{color:var(--accent);text-underline-offset:3px}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--s5)}
+
+/* top bar */
+.topbar{border-bottom:1px solid var(--border);background:var(--bg)}
+.topbar .wrap{display:flex;align-items:center;gap:var(--s4);height:56px}
+.wordmark{display:flex;align-items:center;gap:var(--s2);font-weight:700;font-size:16px;letter-spacing:-.02em;color:var(--ink)}
+.wordmark svg{display:block}
+.tagline{color:var(--ink-muted);font-size:13px}
+.topbar .spacer{flex:1}
+.doc-label{font-size:13px;color:var(--ink-muted)}
+
+/* page sections */
+.intro{padding:var(--s6) 0 var(--s4)}
+.intro h1{font-size:28px;line-height:1.25}
+.intro p{color:var(--ink-muted);margin-top:var(--s2);max-width:68ch;font-size:15px}
+section.block{padding:28px 0;border-top:1px solid var(--border)}
+section.block > h2{font-size:20px;line-height:1.3;margin-bottom:var(--s1)}
+section.block > .lede{color:var(--ink-muted);margin-bottom:var(--s4);max-width:68ch}
+h3.sub{font-size:14px;font-weight:600;margin:var(--s5) 0 var(--s3)}
+h3.sub:first-of-type{margin-top:0}
+.muted{color:var(--ink-muted)}
+.small{font-size:12px}
+
+/* swatches */
+.swatches{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.swatches th,.swatches td{padding:6px var(--s3);text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
+.swatches thead th{background:var(--surface-subtle);font-size:12px;font-weight:600;color:var(--ink-muted)}
+.swatches tr:last-child td{border-bottom:0}
+.chip{width:24px;height:24px;border-radius:var(--r-md);border:1px solid rgba(31,35,40,.12);display:inline-block;vertical-align:middle}
+.swatch-name{font-weight:600}
+code,.code{font:12px/1.4 var(--mono);color:var(--ink-muted)}
+.group-row td{background:var(--surface-subtle);font-size:12px;font-weight:600;color:var(--ink-muted);padding:6px var(--s3)}
+
+/* type */
+.type-row{display:grid;grid-template-columns:180px 1fr;gap:var(--s4);padding:var(--s2) 0;border-bottom:1px solid var(--border);align-items:baseline}
+.type-row:last-child{border-bottom:0}
+.t-display{font-size:28px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.t-h1{font-size:20px;line-height:1.3;font-weight:600}
+.t-h2{font-size:16px;line-height:1.4;font-weight:600}
+.t-body{font-size:14px;line-height:1.5}
+.t-small{font-size:13px;line-height:1.45;color:var(--ink-muted)}
+.t-label{font-size:12px;line-height:1.4;font-weight:600}
+.t-data{font-size:14px;font-variant-numeric:tabular-nums}
+
+/* spacing */
+.sp-row{display:flex;align-items:flex-end;gap:var(--s4);flex-wrap:wrap}.sp{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.space-row{display:flex;align-items:center;gap:var(--s3);padding:6px 0}
+.space-bar{height:12px;background:var(--accent-subtle);border:1px solid #9FD3C9;border-radius:2px}
+.space-row .code{width:96px}
+.radius-set{display:flex;gap:var(--s5);flex-wrap:wrap}
+.radius-set div{width:72px;height:56px;border:1px solid var(--border-strong);background:var(--surface-subtle);display:flex;align-items:flex-end;padding:6px;font:12px var(--mono);color:var(--ink-muted)}
+
+/* state grid */
+.states{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s4) var(--s5)}
+.state{display:flex;flex-direction:column;gap:var(--s2);align-items:flex-start}
+.state .cap{font-size:12px;color:var(--ink-muted)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--r-md);border:1px solid transparent;font:500 14px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background-color .15s ease-out,border-color .15s ease-out}
+.btn svg{flex:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover,.btn-primary.is-hover{background:var(--accent-hover)}
+.btn-primary.is-active{background:var(--accent-active)}
+.btn-secondary{background:var(--bg);color:var(--ink);border-color:var(--border-strong)}
+.btn-secondary:hover,.btn-secondary.is-hover{background:var(--surface-muted)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover,.btn-ghost.is-hover{background:var(--surface-muted)}
+.btn-danger{background:var(--bg);color:var(--danger);border-color:#E3A29C}
+.btn-danger:hover,.btn-danger.is-hover{background:var(--danger-bg)}
+.btn-danger-solid{background:var(--danger);color:#fff}
+.btn-danger-solid:hover,.btn-danger-solid.is-hover{background:var(--danger-hover)}
+.btn:focus-visible,.btn.is-focus{outline:2px solid var(--accent);outline-offset:2px}
+.btn-danger.is-focus,.btn-danger-solid.is-focus{outline-color:var(--danger)}
+.btn[disabled],.btn.is-disabled{background:var(--surface-muted);color:#8C959F;border-color:var(--surface-muted);cursor:not-allowed}
+.btn-sm{height:28px;padding:0 10px;font-size:13px}
+.spinner{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff}
+
+/* forms */
+.field{display:flex;flex-direction:column;gap:6px;width:100%;max-width:320px}
+.field label,.field .label{font-size:13px;font-weight:600}
+.field .hint{font-size:12px;color:var(--ink-muted)}
+.field .row-between{display:flex;justify-content:space-between;gap:var(--s2)}
+.input,.select,.textarea{width:100%;height:36px;padding:0 10px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--bg);color:var(--ink);font:14px var(--font);caret-color:var(--accent)}
+.textarea[disabled]{background:var(--surface-muted);color:#8C959F;border-color:var(--border)}
+.textarea{height:84px;padding:8px 10px;resize:vertical;line-height:1.5}
+.input::placeholder,.textarea::placeholder{color:var(--ink-subtle)}
+.input:focus-visible,.input.is-focus,.select:focus-visible,.select.is-focus,.textarea:focus-visible,.textarea.is-focus{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.input.is-error,.select.is-error{border-color:var(--danger)}
+.input.is-error.is-focus,.select.is-error.is-focus{outline-color:var(--danger)}
+.input[disabled],.select[disabled]{background:var(--surface-muted);color:#8C959F;border-color:var(--border)}
+.select{appearance:none;padding-right:32px;background-image:none;position:relative}
+.select-wrap{position:relative;width:100%}
+.select-wrap svg{position:absolute;right:10px;top:11px;pointer-events:none;color:var(--ink-muted)}
+.error-text{display:flex;gap:6px;align-items:flex-start;font-size:12px;color:var(--danger)}
+.error-text svg{margin-top:1px;flex:none}
+.forms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--s5)}
+.date-range{display:flex;align-items:center;gap:var(--s2)}
+.date-range .input{flex:1}
+.dropzone{display:flex;gap:var(--s2);flex-wrap:wrap}
+.photo{width:72px;height:72px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface-subtle);position:relative;display:flex;align-items:center;justify-content:center;color:var(--ink-subtle)}
+.photo.add{border-style:dashed;border-color:var(--border-strong);color:var(--ink-muted);flex-direction:column;font-size:12px;gap:2px}
+.photo .remove{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.check{display:flex;align-items:center;gap:var(--s2);font-size:14px}
+.box{width:16px;height:16px;border:1px solid var(--border-strong);border-radius:var(--r-sm);display:inline-flex;align-items:center;justify-content:center;background:var(--bg)}
+.box.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:1;white-space:nowrap}
+.badge svg{flex:none}
+.b-positive{background:var(--success-bg);color:var(--success)}
+.b-accent{background:var(--accent-subtle);color:var(--accent-ink)}
+.b-warning{background:var(--warning-bg);color:var(--warning)}
+.b-danger{background:var(--danger-bg);color:var(--danger)}
+.b-info{background:var(--info-bg);color:var(--info)}
+.b-neutral{background:var(--surface-muted);color:var(--ink-muted)}
+.b-struck span{text-decoration:line-through;text-decoration-thickness:1px}
+.badge-table{width:100%;border-collapse:collapse}
+.badge-table td{padding:8px var(--s3) 8px 0;border-bottom:1px solid var(--border);vertical-align:middle}
+.badge-table td:first-child{width:150px;font-weight:600;font-size:13px}
+.badge-table td:nth-child(2){white-space:nowrap}
+.badge-table td:last-child{color:var(--ink-muted);font-size:13px}
+.sysd td:first-child{width:90px}.sysd td:nth-child(2){white-space:normal}
+.badge-wrap{display:flex;flex-wrap:wrap;gap:6px}
+
+/* listing rows / cards */
+.listing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--s4)}
+.listing{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.listing:hover,.listing.is-hover{border-color:var(--border-strong)}
+.listing.is-focus{outline:2px solid var(--accent);outline-offset:2px}
+.thumb{aspect-ratio:3/2;background:var(--surface-subtle);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--ink-subtle);position:relative}
+.thumb .sample{position:absolute;left:8px;bottom:8px;font-size:11px;color:var(--ink-muted);background:rgba(255,255,255,.9);padding:1px 6px;border-radius:var(--r-sm)}
+.listing .body{padding:var(--s3);display:flex;flex-direction:column;gap:6px}
+.listing .name{font-weight:600;font-size:14px;line-height:1.35}
+.listing .meta{font-size:12px;color:var(--ink-muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.listing .foot{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);margin-top:2px}
+.dot-sep{width:3px;height:3px;border-radius:50%;background:var(--ink-subtle);display:inline-block}
+
+/* tables */
+.table-wrap{border:1px solid var(--border);border-radius:var(--r-lg);overflow:auto}
+table.data{width:100%;border-collapse:collapse;min-width:720px}
+table.data th{background:var(--surface-subtle);font-size:12px;font-weight:600;color:var(--ink-muted);text-align:left;padding:8px var(--s3);border-bottom:1px solid var(--border);white-space:nowrap}
+table.data td{padding:10px var(--s3);border-bottom:1px solid var(--border);vertical-align:middle}
+table.data tr:last-child td{border-bottom:0}
+table.data tr.is-hover td{background:var(--surface-subtle)}
+table.data .num{text-align:right;white-space:nowrap}
+table.data .who{font-weight:500}
+table.data td{white-space:nowrap}
+.table-toolbar{display:flex;align-items:center;gap:var(--s2);justify-content:space-between;margin-bottom:var(--s3);flex-wrap:wrap}
+.tabs{overflow-x:auto;padding-right:var(--s5);-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);display:flex;gap:var(--s1);border-bottom:1px solid var(--border);margin-bottom:var(--s4)}
+.tab{white-space:nowrap;padding:8px var(--s3);font-weight:500;color:var(--ink-muted);border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;gap:6px;align-items:center}
+.tab.on{color:var(--ink);border-bottom-color:var(--accent)}
+.count{font-size:12px;background:var(--surface-muted);color:var(--ink-muted);border-radius:999px;padding:0 6px;line-height:18px}
+.filterbar{display:flex;gap:6px;flex-wrap:wrap}
+.filter{height:28px;padding:0 10px;border:1px solid var(--border);border-radius:999px;font-size:13px;display:inline-flex;align-items:center;color:var(--ink)}
+.filter.on{background:var(--accent-subtle);border-color:#9FD3C9;color:var(--accent-ink);font-weight:600}
+
+/* request list */
+.list{border:1px solid var(--border);border-radius:var(--r-lg)}
+.list-item{display:grid;grid-template-columns:1fr auto;gap:var(--s3);padding:var(--s3) var(--s4);border-bottom:1px solid var(--border);align-items:center}
+.list-item:last-child{border-bottom:0}
+.list-item .title{font-weight:600}
+.list-item .sub{font-size:13px;color:var(--ink-muted)}
+.list-item .actions{display:flex;gap:var(--s2);align-items:center}
+
+/* alerts */
+.alerts{display:flex;flex-direction:column;gap:var(--s3)}
+.h2{font-size:20px;line-height:1.3;margin-bottom:var(--s1)}.lede2{color:var(--ink-muted);margin-bottom:var(--s5)}
+.alert{display:flex;gap:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-lg);border:1px solid}
+.alert svg{flex:none;margin-top:2px}
+.alert .a-title{font-weight:600}
+.alert .a-body{font-size:13px}
+.al-info{background:var(--info-bg);border-color:#B6CDF2;color:#17478F}
+.al-success{background:var(--success-bg);border-color:#A9D8B7;color:#185F2D}
+.al-warning{background:var(--warning-bg);border-color:var(--warning-border);color:#5E3D00}
+.al-error{background:var(--danger-bg);border-color:#F0B4AE;color:#8C1B12}
+.rule{font-family:var(--mono);font-size:12px}
+.toast{display:inline-flex;align-items:center;gap:var(--s3);background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:10px var(--s4);box-shadow:var(--shadow-overlay);font-size:14px}
+.toast a{color:#9FE0D4}
+
+/* dialog */
+.dialog-stage{background:rgba(31,35,40,.45);border-radius:var(--r-lg);padding:var(--s6) var(--s4);display:flex;justify-content:center}
+.dialog{background:var(--bg);border-radius:var(--r-lg);box-shadow:var(--shadow-overlay);width:100%;max-width:440px}
+.dialog .d-head{padding:var(--s4) var(--s5) 0}
+.dialog .d-head h4{font-size:16px}
+.dialog .d-body{padding:var(--s2) var(--s5) var(--s4);color:var(--ink-muted)}
+.dialog .d-body p+p{margin-top:var(--s2)}
+.dialog .d-foot{display:flex;justify-content:flex-end;gap:var(--s2);padding:var(--s3) var(--s5);border-top:1px solid var(--border);background:var(--surface-subtle);border-radius:0 0 var(--r-lg) var(--r-lg)}
+
+/* empty + restricted */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
+.three{grid-template-columns:1fr 1fr 1fr}
+.panel{border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s5);display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s2)}
+.panel .icon{width:40px;height:40px;border-radius:var(--r-lg);background:var(--surface-muted);display:flex;align-items:center;justify-content:center;color:var(--ink-muted);margin-bottom:var(--s2)}
+.panel h4{font-size:16px}
+.panel p{color:var(--ink-muted);max-width:42ch}
+.panel .btn{margin-top:var(--s3)}
+.sk-grid{grid-template-columns:repeat(4,1fr)}.sk-grid .sk:first-child{aspect-ratio:16/9!important}.skeleton{border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.sk{background:var(--surface-muted);border-radius:var(--r-sm)}
+
+/* app shell */
+.shell{border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.shell-bar{display:flex;align-items:center;gap:var(--s5);padding:0 var(--s4);height:52px;border-bottom:1px solid var(--border)}
+.nav{display:flex;gap:var(--s1);height:100%}
+.nav a{display:flex;align-items:center;padding:0 10px;color:var(--ink-muted);text-decoration:none;font-weight:500;border-bottom:2px solid transparent;gap:6px}
+.nav a.on{color:var(--ink);border-bottom-color:var(--accent)}
+.nav a.is-hover{color:var(--ink)}
+.shell-bar .right{margin-left:auto;display:flex;align-items:center;gap:var(--s3)}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--accent-subtle);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.shell-body{padding:var(--s4);background:var(--bg)}
+.mobile-bar{display:none}
+.phone-note{display:none}
+
+footer{border-top:1px solid var(--border);padding:var(--s5) 0 var(--s7);color:var(--ink-muted);font-size:13px}
+
+@media (max-width:720px){
+  .wrap{padding:0 var(--s4)}
+  .tagline,.doc-label{display:none}
+  .intro{padding:var(--s6) 0 var(--s4)}
+  .intro h1{font-size:24px}
+  .type-row{grid-template-columns:1fr;gap:var(--s1)}
+  .two{grid-template-columns:1fr}
+  .swatches .hide-sm{display:none}
+  .badge-table td:last-child{display:none}
+  .nav{display:none}
+  .swatches th,.swatches td{padding:6px 8px}.chip{width:20px;height:20px}
+  .states{grid-template-columns:repeat(2,1fr);gap:var(--s3)}
+  section.block{padding:var(--s5) 0}
+  .sk-grid{grid-template-columns:1fr 1fr}
+  .thumb{aspect-ratio:16/9}
+  .listing-grid{grid-template-columns:1fr 1fr;gap:var(--s3)}
+  .listing .foot{flex-wrap:wrap}
+  .badge-table td:first-child{width:auto;display:block;border-bottom:0;padding-bottom:0}.badge-table td{display:block}
+  .found,.hov{display:none!important}
+  .dialog-stage{padding:var(--s5) var(--s3)}
+  .panel{padding:var(--s5) var(--s4)}
+  .phone-note{display:block;background:var(--info-bg);color:#17478F;border-radius:var(--r-md);padding:8px 12px;font-size:13px;margin-bottom:var(--s3)}
+  .mobile-bar{display:flex;border-top:1px solid var(--border);justify-content:space-around;height:56px;align-items:center;background:var(--bg)}
+  .mobile-bar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--ink-muted);text-decoration:none;font-weight:500}
+  .mobile-bar a.on{color:var(--accent)}
+  .list-item{grid-template-columns:1fr}
+  .dialog-stage{padding:var(--s6) var(--s3)}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="wordmark">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0B6E63"/><path d="M8.5 12a3.5 3.5 0 0 1 6-2.45M15.5 12a3.5 3.5 0 0 1-6 2.45" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M14.7 6.9v2.8h-2.8M9.3 17.1v-2.8h2.8" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      LendLoop
+    </span>
+    <span class="tagline">Borrow what you need. Lend what you don't.</span>
+    <span class="spacer"></span>
+    <span class="doc-label">Style guide · draft for approval</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>LendLoop style guide</h1>
+    <p class="phone-note">On a phone this page leaves out the colour, type, spacing and system-detail sections, hover states, and some secondary examples (small icon buttons, extra field states, two alerts, loading skeletons). They are the same as on desktop; see the desktop view.</p>
+    <p>A plain, functional app look: cool neutrals, one teal accent kept for actions and selection, the system font, hairline borders. Every status is a word with a shape, never colour alone. Listings, names and dates here are sample content.</p>
+  </div>
+
+  <!-- COLOURS -->
+  <section class="block found" aria-labelledby="c-h">
+    <h2 id="c-h">Colour</h2>
+    <p class="lede">Restrained: neutrals carry the screen, teal marks what you can act on. Contrast is against the colour it sits on.</p>
+    <table class="swatches">
+      <thead><tr><th style="width:48px"></th><th>Role</th><th>Value</th><th class="hide-sm">Used for</th><th>Contrast</th></tr></thead>
+      <tbody>
+        <tr class="group-row"><td colspan="5">Neutrals</td></tr>
+        <tr><td><span class="chip" style="background:#FFFFFF"></span></td><td class="swatch-name">Surface</td><td><code>#FFFFFF</code></td><td class="hide-sm muted">Page and card background</td><td>—</td></tr>
+        <tr><td><span class="chip" style="background:#F6F8FA"></span></td><td class="swatch-name">Surface subtle</td><td><code>#F6F8FA</code></td><td class="hide-sm muted">Table headers, dialog footers, row hover</td><td>—</td></tr>
+        <tr><td><span class="chip" style="background:#EEF1F4"></span></td><td class="swatch-name">Surface muted</td><td><code>#EEF1F4</code></td><td class="hide-sm muted">Button hover, disabled fill, neutral badges</td><td>—</td></tr>
+        <tr><td><span class="chip" style="background:#D8DEE4"></span></td><td class="swatch-name">Border</td><td><code>#D8DEE4</code></td><td class="hide-sm muted">Hairlines between rows, card edges</td><td>decorative</td></tr>
+        <tr><td><span class="chip" style="background:#8C959F"></span></td><td class="swatch-name">Border strong</td><td><code>#8C959F</code></td><td class="hide-sm muted">Input and secondary-button edges</td><td>3.0 : 1</td></tr>
+        <tr><td><span class="chip" style="background:#1F2328"></span></td><td class="swatch-name">Ink</td><td><code>#1F2328</code></td><td class="hide-sm muted">Body text, headings</td><td>15.8 : 1</td></tr>
+        <tr><td><span class="chip" style="background:#59636E"></span></td><td class="swatch-name">Ink muted</td><td><code>#59636E</code></td><td class="hide-sm muted">Secondary text, metadata, labels in tables</td><td>6.1 : 1</td></tr>
+        <tr><td><span class="chip" style="background:#6E7781"></span></td><td class="swatch-name">Ink subtle</td><td><code>#6E7781</code></td><td class="hide-sm muted">Placeholders only</td><td>4.6 : 1</td></tr>
+        <tr class="group-row"><td colspan="5">Accent</td></tr>
+        <tr><td><span class="chip" style="background:#0B6E63"></span></td><td class="swatch-name">Loop teal</td><td><code>#0B6E63</code></td><td class="hide-sm muted">Primary buttons, links, focus ring, selected tab</td><td>6.1 : 1</td></tr>
+        <tr><td><span class="chip" style="background:#095A51"></span></td><td class="swatch-name">Loop teal hover</td><td><code>#095A51</code></td><td class="hide-sm muted">Primary hover; <code>#074A43</code> pressed</td><td>7.9 : 1</td></tr>
+        <tr><td><span class="chip" style="background:#E6F4F1"></span></td><td class="swatch-name">Loop teal subtle</td><td><code>#E6F4F1</code></td><td class="hide-sm muted">Selected filter, Trusted Lender badge (ink <code>#0B5E55</code>)</td><td>6.8 : 1</td></tr>
+        <tr class="group-row"><td colspan="5">Status (text on its tint)</td></tr>
+        <tr><td><span class="chip" style="background:#1F7A3A"></span></td><td class="swatch-name">Positive</td><td><code>#1F7A3A</code> / <code>#E8F5EC</code></td><td class="hide-sm muted">Available, Approved, Returned, Accepted</td><td>4.8 : 1</td></tr>
+        <tr><td><span class="chip" style="background:#7A4F00"></span></td><td class="swatch-name">Caution</td><td><code>#7A4F00</code> / <code>#FFF4D6</code></td><td class="hide-sm muted">On loan, Pending, Expired</td><td>6.5 : 1</td></tr>
+        <tr><td><span class="chip" style="background:#B42318"></span></td><td class="swatch-name">Danger</td><td><code>#B42318</code> / <code>#FDECEA</code></td><td class="hide-sm muted">Overdue, failed runs, refusals, destructive actions</td><td>5.8 : 1</td></tr>
+        <tr><td><span class="chip" style="background:#1F5FBF"></span></td><td class="swatch-name">Info</td><td><code>#1F5FBF</code> / <code>#EAF1FC</code></td><td class="hide-sm muted">Neutral notices, Active loan</td><td>5.4 : 1</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- TYPE -->
+  <section class="block found" aria-labelledby="t-h">
+    <h2 id="t-h">Type</h2>
+    <p class="lede">One family, the system sans, on a fixed rem scale. Dates, counts and times always use tabular figures.</p>
+    <div>
+      <div class="type-row"><div class="code">Display · 28/35 · 600</div><div class="t-display">Borrow a ladder this weekend</div></div>
+      <div class="type-row"><div class="code">Heading 1 · 20/26 · 600</div><div class="t-h1">Incoming requests</div></div>
+      <div class="type-row"><div class="code">Heading 2 · 16/22 · 600</div><div class="t-h2">Cordless drill, 18V</div></div>
+      <div class="type-row"><div class="code">Body · 14/21 · 400</div><div class="t-body">Lightly used, two batteries and a charger. Please bring it back clean; the chuck sticks a little when cold.</div></div>
+      <div class="type-row"><div class="code">Small · 13/19 · 400</div><div class="t-small">Listed by Priya N. · Power tools · Like new</div></div>
+      <div class="type-row"><div class="code">Label · 12/17 · 600</div><div class="t-label">Return by</div></div>
+      <div class="type-row"><div class="code">Data · 14 · tabular</div><div class="t-data">12 Dec 2026 → 15 Dec 2026 &nbsp;·&nbsp; 3 days &nbsp;·&nbsp; 09:30</div></div>
+    </div>
+  </section>
+
+  <!-- SPACING -->
+  <section class="block found" aria-labelledby="s-h">
+    <h2 id="s-h">Spacing and shape</h2>
+    <p class="lede">A 4px base. Tight inside a group, generous between groups. Corners are gently rounded; nothing is pill-shaped except badges and filters.</p>
+    <div class="two"><div><h3 class="sub">Spacing scale</h3><div class="sp-row"><div class="sp"><span class="space-bar" style="width:4px;height:4px"></span><span class="code">1 · 4</span></div><div class="sp"><span class="space-bar" style="width:8px;height:8px"></span><span class="code">2 · 8</span></div><div class="sp"><span class="space-bar" style="width:12px;height:12px"></span><span class="code">3 · 12</span></div><div class="sp"><span class="space-bar" style="width:16px;height:16px"></span><span class="code">4 · 16</span></div><div class="sp"><span class="space-bar" style="width:24px;height:24px"></span><span class="code">5 · 24</span></div><div class="sp"><span class="space-bar" style="width:32px;height:32px"></span><span class="code">6 · 32</span></div><div class="sp"><span class="space-bar" style="width:48px;height:48px"></span><span class="code">7 · 48</span></div><div class="sp"><span class="space-bar" style="width:64px;height:64px"></span><span class="code">8 · 64</span></div></div><h3 class="sub" style="margin-top:var(--s5)">Corner radius</h3>
+    <div class="radius-set">
+      <div style="border-radius:4px">sm · 4</div>
+      <div style="border-radius:6px">md · 6</div>
+      <div style="border-radius:8px">lg · 8</div>
+      <div style="border-radius:999px;justify-content:center">full</div>
+    </div>
+    <p class="small muted" style="margin-top:var(--s3)">Controls use md (6): buttons, inputs, selects. Surfaces that hold controls use lg (8), so a button never has the same corner as the card around it: cards, tables, lists, alerts, dialogs. sm (4): checkboxes. full: badges, filters, avatars.</p>
+    </div><div><h3 class="sub">System details</h3>
+    <table class="badge-table sysd">
+      <tr><td>Focus</td><td>2px solid teal outline, 2px offset, on every control and card (red on destructive). Inputs also turn their border teal.</td></tr>
+      <tr><td>Shadow</td><td>Overlays only (dialog, toast, menus): <code>0 8px 24px rgba(31,35,40,.12), 0 2px 6px rgba(31,35,40,.08)</code>. Everything else is flat with 1px borders.</td></tr>
+      <tr><td>Icons</td><td>Outline icons on a 24px grid, 2px stroke, round caps; shown at 12, 14, 16 or 20px in currentColor.</td></tr>
+      <tr><td>Breakpoint</td><td>720px. Below it: one column, bottom tab bar, tables scroll sideways in their frame.</td></tr>
+      <tr><td>Motion</td><td>150ms ease-out on colour and border only. No entrance animations.</td></tr>
+    </table></div></div>
+  </section>
+
+  <!-- BUTTONS -->
+  <section class="block" aria-labelledby="b-h">
+    <h2 id="b-h">Buttons</h2>
+    <p class="lede">One primary action per view. Destructive actions are outlined in red and sit apart from the primary action, never next to it.</p>
+    <h3 class="sub">Primary</h3>
+    <div class="states">
+      <div class="state"><button class="btn btn-primary">Request to borrow</button><span class="cap">Default</span></div>
+      <div class="state hov"><button class="btn btn-primary is-hover">Request to borrow</button><span class="cap">Hover</span></div>
+      <div class="state"><button class="btn btn-primary is-focus">Request to borrow</button><span class="cap">Focus</span></div>
+      <div class="state"><button class="btn btn-primary" aria-busy="true"><span class="spinner" aria-hidden="true"></span>Sending…</button><span class="cap">Loading</span></div>
+      <div class="state"><button class="btn btn-primary" disabled>Request to borrow</button><span class="cap">Disabled</span></div>
+    </div>
+    <h3 class="sub">Secondary and ghost</h3>
+    <div class="states">
+      <div class="state"><button class="btn btn-secondary">Edit listing</button><span class="cap">Secondary</span></div>
+      <div class="state hov"><button class="btn btn-secondary is-hover">Edit listing</button><span class="cap">Hover</span></div>
+      <div class="state"><button class="btn btn-secondary is-focus">Edit listing</button><span class="cap">Focus</span></div>
+      <div class="state"><button class="btn btn-ghost">Cancel</button><span class="cap">Ghost</span></div>
+      <div class="state"><button class="btn btn-secondary" disabled>Edit listing</button><span class="cap">Disabled</span></div>
+    </div>
+    <h3 class="sub">Destructive</h3>
+    <div class="states">
+      <div class="state"><button class="btn btn-danger">Cancel loan</button><span class="cap">Outline (in a view)</span></div>
+      <div class="state hov"><button class="btn btn-danger is-hover">Cancel loan</button><span class="cap">Hover</span></div>
+      <div class="state"><button class="btn btn-danger is-focus">Cancel loan</button><span class="cap">Focus</span></div>
+      <div class="state"><button class="btn btn-danger-solid">Yes, cancel loan</button><span class="cap">Solid (confirm only)</span></div>
+      <div class="state"><button class="btn btn-danger" disabled>Cancel loan</button><span class="cap">Disabled</span></div>
+    </div>
+    <h3 class="sub hov">Small, with icon</h3>
+    <div class="states hov">
+      <div class="state"><button class="btn btn-primary btn-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Approve</button><span class="cap">Approve request</span></div>
+      <div class="state"><button class="btn btn-secondary btn-sm">Decline</button><span class="cap">Decline request</span></div>
+      <div class="state"><button class="btn btn-secondary btn-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Retry run</button><span class="cap">Admin retry</span></div>
+    </div>
+  </section>
+
+  <!-- FORMS -->
+  <section class="block" aria-labelledby="f-h">
+    <h2 id="f-h">Inputs</h2>
+    <p class="lede">Label above, hint below, error replaces the hint and names the rule. Focus is the same 2px teal outline as on buttons.</p>
+    <div class="forms">
+      <div class="field"><div class="row-between"><label for="n1">Tool name</label><span class="small muted">0 / 60</span></div><input class="input" id="n1" placeholder="e.g. Cordless drill"><span class="hint">Up to 60 characters.</span></div>
+      <div class="field hov"><div class="row-between"><label for="n2">Tool name</label><span class="small muted">14 / 60</span></div><input class="input is-focus" id="n2" value="Cordless drill"><span class="hint">Focus</span></div>
+      <div class="field"><div class="row-between"><label for="n3">Tool name</label><span class="small" style="color:var(--danger)">64 / 60</span></div><input class="input is-error" id="n3" value="Cordless drill with two batteries, a charger and a carrying case" aria-invalid="true" aria-describedby="n3e"><span class="error-text" id="n3e"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5" stroke-linecap="round"/></svg>The name can be at most 60 characters. Shorten it by 4.</span></div>
+      <div class="field hov"><label for="n4">Tool name</label><input class="input" id="n4" value="Cordless drill" disabled><span class="hint">Disabled: a field you can't change here.</span></div>
+
+      <div class="field"><label for="c1">Category</label><div class="select-wrap"><select class="select" id="c1"><option>Power tools</option></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div><span class="hint">Power tools, Hand tools, Garden, Kitchen, Camping, Cleaning, Other.</span></div>
+      <div class="field hov"><label for="c1f">Category</label><div class="select-wrap"><select class="select is-focus" id="c1f"><option>Garden</option></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div><span class="hint">Focus</span></div>
+      <div class="field hov"><label for="c1d">Category</label><div class="select-wrap"><select class="select" id="c1d" disabled><option>Power tools</option></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div><span class="hint">Disabled</span></div>
+      <div class="field"><label for="c2">Condition</label><div class="select-wrap"><select class="select is-error" id="c2" aria-invalid="true"><option>Choose a condition</option></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div><span class="error-text"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5" stroke-linecap="round"/></svg>Choose a condition before you save.</span></div>
+      <div class="field"><div class="row-between"><label for="d1">Short description</label><span class="small muted">69 / 280</span></div><textarea class="textarea is-focus" id="d1">Lightly used, two batteries and a charger. Please bring it back clean.</textarea><span class="hint">Focus</span></div>
+      <div class="field"><span class="label">Dates you need it</span><div class="date-range"><input class="input is-focus" value="12 Dec 2026" aria-label="From"><span class="muted">→</span><input class="input" value="15 Dec 2026" aria-label="To"></div><span class="hint">Focus on the first date. The earliest day you can pick is today in UTC; it changes at 05:00 your time.</span></div>
+
+      <div class="field"><span class="label">Photos</span><div class="dropzone">
+        <div class="photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span class="remove" aria-label="Remove photo"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div>
+        <div class="photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span class="remove" aria-label="Remove photo"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div>
+        <div class="photo add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</div>
+      </div><span class="hint">Up to 3 photos. JPEG, PNG or WebP, at most 2 MB each.</span></div>
+      <div class="field hov"><span class="label">Checkbox</span><label class="check"><span class="box on"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Trusted Lender</label><label class="check"><span class="box"></span>Show only available tools</label></div>
+    </div>
+  </section>
+
+  <!-- STATUS -->
+  <section class="block" aria-labelledby="st-h">
+    <h2 id="st-h">Status badges</h2>
+    <p class="lede">Every status is a word with its own icon. Colour only reinforces it. Cancelled and Declined are struck through and grey.</p>
+    <table class="badge-table">
+      <tr><td>Availability</td><td><div class="badge-wrap">
+        <span class="badge b-positive"><svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>Available</span>
+        <span class="badge b-warning"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>On loan</span>
+      </div></td><td>Every listing, including the public page.</td></tr>
+      <tr><td>Request</td><td><div class="badge-wrap">
+        <span class="badge b-warning"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3 3" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>Pending</span>
+        <span class="badge b-positive"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Approved</span>
+        <span class="badge b-neutral b-struck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg><span>Declined</span></span>
+        <span class="badge b-neutral b-struck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 18.4 12.8-12.8"/></svg><span>Cancelled</span></span>
+      </div></td><td>My requests, Incoming requests.</td></tr>
+      <tr><td>Loan</td><td><div class="badge-wrap">
+        <span class="badge b-info"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Active</span>
+        <span class="badge b-danger"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3 2 20h20L12 3z" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke-linecap="round"/></svg>Overdue · 2 days</span>
+        <span class="badge b-positive"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 14 4 9l5-5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h11a5 5 0 0 1 0 10h-3" stroke-linecap="round"/></svg>Returned</span>
+        <span class="badge b-neutral b-struck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 18.4 12.8-12.8"/></svg><span>Cancelled</span></span>
+      </div></td><td>Overdue is shown on an Active loan, not a status of its own.</td></tr>
+      <tr><td>Invitation</td><td><div class="badge-wrap">
+        <span class="badge b-warning"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3 3" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>Pending</span>
+        <span class="badge b-positive"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Accepted</span>
+        <span class="badge b-neutral"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5" stroke-linecap="round"/></svg>Expired</span>
+        <span class="badge b-neutral b-struck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 18.4 12.8-12.8"/></svg><span>Cancelled</span></span>
+        <span class="badge b-neutral"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 12h10" stroke-linecap="round"/><circle cx="12" cy="12" r="9"/></svg>Released</span>
+      </div></td><td>Admin invitations.</td></tr>
+      <tr><td>Notifications</td><td><div class="badge-wrap">
+        <span class="badge b-positive"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Sent</span>
+        <span class="badge b-danger"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3 2 20h20L12 3z" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke-linecap="round"/></svg>Failed</span>
+      </div></td><td>Notification log and run history.</td></tr>
+      <tr><td>People</td><td><div class="badge-wrap">
+        <span class="badge b-accent"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3z" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>Trusted Lender</span>
+        <span class="badge b-danger"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 18.4 12.8-12.8"/></svg>Blocked</span>
+        <span class="badge b-neutral"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Deactivated</span>
+      </div></td><td>Signed-in board and Admin only; never on the public page.</td></tr>
+    </table>
+  </section>
+
+  <!-- CARDS -->
+  <section class="block" aria-labelledby="l-h">
+    <h2 id="l-h">Listings on the board</h2>
+    <p class="lede">A flat card: photo or placeholder, name, category and condition, status. Trusted Lenders' listings come first and carry the badge. The whole card is the link.</p>
+    <div class="filterbar" style="margin-bottom:var(--s4)">
+      <span class="filter on">All</span><span class="filter">Power tools</span><span class="filter">Hand tools</span><span class="filter">Garden</span><span class="filter">Kitchen</span><span class="filter">Camping</span><span class="filter">Cleaning</span><span class="filter">Other</span>
+    </div>
+    <div class="listing-grid">
+      <div class="listing">
+        <div class="thumb"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span class="sample">Sample photo</span></div>
+        <div class="body"><div class="name">Cordless drill, 18V</div><div class="meta">Power tools<span class="dot-sep"></span>Like new</div>
+          <div class="foot"><span class="badge b-positive"><svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>Available</span><span class="badge b-accent"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3z" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>Trusted</span></div></div>
+      </div>
+      <div class="listing is-hover hov">
+        <div class="thumb"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span class="sample">Sample photo</span></div>
+        <div class="body"><div class="name">Extension ladder, 6 m</div><div class="meta">Hand tools<span class="dot-sep"></span>Good</div>
+          <div class="foot"><span class="badge b-warning"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>On loan</span><span class="small muted">Hover</span></div></div>
+      </div>
+      <div class="listing is-focus">
+        <div class="thumb"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 20 14 10M14 10l3-6 3 3-6 3z" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sample">No photo: placeholder</span></div>
+        <div class="body"><div class="name">Hedge trimmer</div><div class="meta">Garden<span class="dot-sep"></span>Worn</div>
+          <div class="foot"><span class="badge b-positive"><svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>Available</span><span class="small muted">Focus</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTS -->
+  <section class="block" aria-labelledby="r-h">
+    <h2 id="r-h">Lists: incoming requests</h2>
+    <p class="lede hov">Rows, not cards, for things you act on. Dates line up on the right; actions sit at the row's end.</p>
+    <div class="tabs" role="tablist"><span class="tab on" role="tab" aria-selected="true">Incoming requests <span class="count">2</span></span><span class="tab" role="tab">My requests <span class="count">1</span></span><span class="tab" role="tab">My listings <span class="count">4</span></span></div>
+    <div class="list">
+      <div class="list-item"><div><div class="title">Cordless drill, 18V</div><div class="sub">Sam K. wants it 12 Dec → 15 Dec 2026 · sent 2 hours ago</div></div>
+        <div class="actions"><span class="badge b-warning"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3 3" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>Pending</span><button class="btn btn-secondary btn-sm">Decline</button><button class="btn btn-primary btn-sm">Approve</button></div></div>
+      <div class="list-item"><div><div class="title">Pressure washer</div><div class="sub">Dana R. wants it 20 Dec → 21 Dec 2026 · sent yesterday</div></div>
+        <div class="actions"><span class="badge b-positive"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Approved</span><span class="small muted">Now a loan</span></div></div>
+    </div>
+  </section>
+
+  <!-- TABLE -->
+  <section class="block" aria-labelledby="tb-h">
+    <h2 id="tb-h">Tables: Admin loans</h2>
+    <p class="lede">Dense, scannable, header in subtle grey, dates right-aligned in tabular figures. On a phone the table scrolls sideways inside its frame.</p>
+    <div class="table-toolbar"><div class="filterbar hov"><span class="filter on">All loans</span><span class="filter">Active</span><span class="filter">Overdue</span><span class="filter">Returned</span><span class="filter">Cancelled</span></div><span class="small muted">Times in your local time (UTC+5)</span></div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Tool</th><th>Lender</th><th>Borrower</th><th>Status</th><th class="num">From</th><th class="num">To</th><th class="num">Updated</th></tr></thead>
+        <tbody>
+          <tr><td class="who">Cordless drill, 18V</td><td>Priya N.</td><td>Sam K.</td><td><span class="badge b-info"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Active</span></td><td class="num">12 Dec 2026</td><td class="num">15 Dec 2026</td><td class="num">11 Dec, 09:30</td></tr>
+          <tr class="is-hover"><td class="who">Extension ladder, 6 m</td><td>Omar F.</td><td>Lena W.</td><td><span class="badge b-danger"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3 2 20h20L12 3z" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke-linecap="round"/></svg>Overdue · 2 days</span></td><td class="num">2 Dec 2026</td><td class="num">8 Dec 2026</td><td class="num">10 Dec, 19:00</td></tr>
+          <tr><td class="who">Camping stove</td><td>Dana R.</td><td>Priya N.</td><td><span class="badge b-positive"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 14 4 9l5-5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h11a5 5 0 0 1 0 10h-3" stroke-linecap="round"/></svg>Returned</span></td><td class="num">28 Nov 2026</td><td class="num">30 Nov 2026</td><td class="num">30 Nov, 18:12</td></tr>
+          <tr><td class="who">Carpet cleaner</td><td>Sam K.</td><td>Omar F.</td><td><span class="badge b-neutral b-struck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 18.4 12.8-12.8"/></svg><span>Cancelled</span></span></td><td class="num">5 Dec 2026</td><td class="num">6 Dec 2026</td><td class="num">4 Dec, 08:45</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block"><div class="two">
+  <!-- ALERTS -->
+  <div>
+    <h2 id="a-h" class="h2">Alerts and messages</h2>
+    <p class="lede2">A refusal always names the rule that stopped it and what to do instead. Toasts confirm a finished action and offer an undo only where one exists.</p>
+    <div class="alerts">
+      <div class="alert al-error" role="alert"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5" stroke-linecap="round"/></svg><div><div class="a-title">You can't request this drill for those dates</div><div class="a-body">It's already on loan from 12 to 15 December. Pick dates after 15 December. <span class="rule">(BR-28: a request can't overlap an active loan)</span></div></div></div>
+      <div class="alert al-warning hov"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2 20h20L12 3z" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke-linecap="round"/></svg><div><div class="a-title">The ladder was due back 2 days ago</div><div class="a-body">Lena W. had it until 8 December. A reminder email went out on 9 December.</div></div></div>
+      <div class="alert al-success"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="a-title">Request sent to Priya</div><div class="a-body">We emailed her. You'll get an email when she approves or declines.</div></div></div>
+      <div class="alert al-info hov"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg><div><div class="a-title">Dates are calendar days</div><div class="a-body">Everyone sees the same dates, wherever they are.</div></div></div>
+      <div><span class="toast" role="status">Listing saved <a href="#">View</a></span></div>
+    </div>
+  </div>
+
+  <!-- DIALOG -->
+  <div>
+    <h2 id="dg-h" class="h2">Confirm dialog</h2>
+    <p class="lede2">Only for actions that can't be undone. The title asks the question, the body says what happens, the destructive button repeats the verb.</p>
+    <div class="dialog-stage">
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+        <div class="d-head"><h4 id="dlg-t">Cancel this loan?</h4></div>
+        <div class="d-body"><p>Sam K. won't borrow your cordless drill from 12 to 15 December. We'll email Sam to let them know.</p><p>You can't undo this.</p></div>
+        <div class="d-foot"><button class="btn btn-ghost">Keep loan</button><button class="btn btn-danger-solid">Yes, cancel loan</button></div>
+      </div>
+    </div>
+  </div>
+
+  </div></section>
+  <!-- EMPTY / LOADING / RESTRICTED -->
+  <section class="block" aria-labelledby="e-h">
+    <h2 id="e-h">Empty, loading and restricted</h2>
+    <p class="lede">Empty states say what will appear here and offer the next step. Loading uses grey skeletons, never a spinner in the content. Restricted screens say why, plainly.</p>
+    <div class="two three">
+      <div class="panel"><div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h10" stroke-linecap="round"/></svg></div><h4>You haven't listed anything yet</h4><p>List a tool you're not using and neighbors can ask to borrow it for a few days.</p><button class="btn btn-primary">List a tool</button></div>
+      <div class="panel"><div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 18.4 12.8-12.8"/></svg></div><h4>Your account is blocked</h4><p>An Admin blocked your account, so you can't list tools or send requests. You can still finish your active loans.</p><a href="#">See my active loans</a></div>
+      <div class="hov" aria-busy="true" aria-label="Loading listings"><h3 class="sub" style="margin-top:0">Loading</h3><div class="skeleton"><div class="sk" style="aspect-ratio:2/1;border-radius:0"></div><div style="padding:12px;display:flex;flex-direction:column;gap:8px"><div class="sk" style="height:14px;width:70%"></div><div class="sk" style="height:12px;width:45%"></div><div class="sk" style="height:22px;width:84px;border-radius:999px"></div></div></div></div>
+    </div>
+  </section>
+
+  <!-- NAV -->
+  <section class="block" aria-labelledby="n-h">
+    <h2 id="n-h">Navigation</h2>
+    <p class="lede">A top bar on desktop with the current section underlined in teal. On a phone the sections move to a bottom bar so they're in reach of a thumb.</p>
+    <div class="shell">
+      <div class="shell-bar">
+        <span class="wordmark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0B6E63"/><path d="M8.5 12a3.5 3.5 0 0 1 6-2.45M15.5 12a3.5 3.5 0 0 1-6 2.45" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M14.7 6.9v2.8h-2.8M9.3 17.1v-2.8h2.8" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>LendLoop</span>
+        <nav class="nav" aria-label="Main"><a class="on" href="#" aria-current="page">Board</a><a href="#">My listings</a><a class="is-hover" href="#">Requests <span class="count">2</span></a><a href="#">Loans</a></nav>
+        <div class="right"><button class="btn btn-primary btn-sm">List a tool</button><span class="avatar" aria-label="Your account">PN</span></div>
+      </div>
+      <div class="shell-body"><p class="muted small">Admins get one more item, Admin, with loans, requests, notifications, runs, Neighbors and Admins inside it.</p></div>
+      <nav class="mobile-bar" aria-label="Main (phone)">
+        <a class="on" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Board</a>
+        <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 7H4M20 12H4M14 17H4" stroke-linecap="round"/></svg>Listings</a>
+        <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z" stroke-linejoin="round"/></svg>Requests</a>
+        <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Loans</a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">LendLoop is a fictional company in a demo build. Names, tools and dates on this page are sample content.</div></footer>
+</body>
+</html>

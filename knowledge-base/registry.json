@@ -30,11 +30,13 @@
   "architecture": {
     "system-overview": {
       "file": "architecture/system-overview.md",
-      "status": "template"
+      "status": "written",
+      "updated": "2026-12-11"
     },
     "service-boundaries": {
       "file": "architecture/service-boundaries.md",
-      "status": "template"
+      "status": "written",
+      "updated": "2026-12-11"
     },
     "data-model": {
       "file": "architecture/data-model.md",
@@ -44,7 +46,7 @@
     "tech-stack": {
       "file": "architecture/tech-stack.md",
       "status": "written",
-      "updated": "2026-12-11"
+      "updated": "2026-12-12"
     }
   },
   "patterns": {
@@ -53,7 +55,8 @@
       "tags": [
         "api"
       ],
-      "status": "template"
+      "status": "written",
+      "updated": "2026-12-12"
     },
     "auth-patterns": {
       "file": "patterns/auth-patterns.md",
@@ -61,7 +64,8 @@
         "auth",
         "security"
       ],
-      "status": "template"
+      "status": "written",
+      "updated": "2026-12-12"
     },
     "db-schema-conventions": {
       "file": "patterns/db-schema-conventions.md",
@@ -69,7 +73,8 @@
         "db",
         "schema"
       ],
-      "status": "template"
+      "status": "written",
+      "updated": "2026-12-12"
     },
     "design-system": {
       "file": "patterns/design-system.md",
@@ -79,7 +84,14 @@
         "tokens",
         "ui"
       ],
-      "status": "template"
+      "status": "written",
+      "updated": "2026-12-11",
+      "assets": [
+        "patterns/design-system/design.json",
+        "patterns/design-system/style-guide-desktop.png",
+        "patterns/design-system/style-guide-mobile.png",
+        "patterns/design-system/style-guide.html"
+      ]
     },
     "error-handling": {
       "file": "patterns/error-handling.md",
@@ -87,7 +99,8 @@
         "errors",
         "validation"
       ],
-      "status": "template"
+      "status": "written",
+      "updated": "2026-12-12"
     },
     "testing": {
       "file": "patterns/testing.md",
@@ -95,7 +108,8 @@
         "testing",
         "qa"
       ],
-      "status": "template"
+      "status": "written",
+      "updated": "2026-12-12"
     },
     "ui-patterns": {
       "file": "patterns/ui-patterns.md",
@@ -104,7 +118,41 @@
         "frontend",
         "interaction"
       ],
-      "status": "template"
+      "status": "written",
+      "updated": "2026-12-11"
+    },
+    "configuration-and-secrets": {
+      "file": "patterns/configuration-and-secrets.md",
+      "tags": [
+        "config",
+        "secrets",
+        "env",
+        "ports"
+      ],
+      "status": "written",
+      "updated": "2026-12-12"
+    },
+    "automation-workflows": {
+      "file": "patterns/automation-workflows.md",
+      "tags": [
+        "automation",
+        "n8n",
+        "webhooks",
+        "signing"
+      ],
+      "status": "written",
+      "updated": "2026-12-12"
+    },
+    "date-time": {
+      "file": "patterns/date-time.md",
+      "tags": [
+        "dates",
+        "time",
+        "utc",
+        "timezone"
+      ],
+      "status": "written",
+      "updated": "2026-12-12"
     }
   }
 }
