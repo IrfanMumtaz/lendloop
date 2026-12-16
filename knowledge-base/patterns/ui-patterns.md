@@ -16,7 +16,7 @@ How things look (tokens, badges, buttons, dialogs, panels): `patterns/design-sys
 
 ### 1. Platforms and responsive behavior
 - Web only (Next.js). No native apps. Phone and laptop are used equally: Neighbors mostly on a phone, Admins and reviewers on a laptop. Every Neighbor screen is designed for both; Admin screens are laptop-first and must still work on a phone.
-- One breakpoint, 720px. Below it: one column, bottom tab bar, list rows stack, tab strips scroll sideways, wide tables keep their columns and scroll sideways in their frame (DS, Layout). Never reflow a table into cards.
+- Two breakpoints. 900px: below it the Admin side navigation becomes a scrolling tab strip above the content (DS, Lists and Tables). 720px: below it, one column, bottom tab bar, list rows stack, tab strips scroll sideways, wide tables keep their columns and scroll sideways in their frame (DS, Layout). Never reflow a table into cards.
 - Desktop top bar: as DS, Navigation. "List a tool" shows for active Neighbors only.
 - Phone top bar (below 720px): slim; wordmark left; on the right, "List a tool" (small primary, active Neighbors only) and the avatar.
 - The avatar (desktop and phone) opens the account menu:
@@ -32,7 +32,7 @@ How things look (tokens, badges, buttons, dialogs, panels): `patterns/design-sys
 |---|---|---|
 | Visitor | Public page only: name, tagline, read-only listings, "Sign in to lend or borrow" (BR-6) | Public page |
 | Neighbor | Board · My listings · Requests (tabs: Incoming requests, My requests) · Loans (loans where they're lender or borrower) | Board |
-| Admin | Board · Admin (inside: loans, requests, notification log, failed runs, Neighbors, Admins) | Admin |
+| Admin | Board · Admin (a side navigation inside Admin: Loans, Requests, Notification log, Failed runs, Neighbors, Admins; each section opens with its heading and a one-line hint) | Admin |
 | Blocked Neighbor | Restricted panel, plus Loans showing their Active loans only (BR-45) | Restricted panel |
 | Deactivated Admin, lapsed invitee | "No access" restricted panel and Sign out only (BR-12, BR-14) | Restricted panel |
 - The current section has `aria-current="page"` (DS, Navigation).

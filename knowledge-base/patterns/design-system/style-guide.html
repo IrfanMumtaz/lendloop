@@ -6,9 +6,9 @@
 <title>LendLoop style guide</title>
 <style>
 :root{
-  --bg:#FFFFFF; --surface-subtle:#F6F8FA; --surface-muted:#EEF1F4;
-  --border:#D8DEE4; --border-strong:#8C959F;
-  --ink:#1F2328; --ink-muted:#59636E; --ink-subtle:#6E7781;
+  --bg:#FFFFFF; --canvas:#F5F6F8; --surface-subtle:#F7F8FA; --surface-muted:#EDEFF2;
+  --border:#DDE1E6; --border-strong:#8C959F;
+  --ink:#111827; --ink-muted:#4B5563; --ink-subtle:#6B7280;
   --accent:#0B6E63; --accent-hover:#095A51; --accent-active:#074A43; --accent-subtle:#E6F4F1; --accent-ink:#0B5E55;
   --success:#1F7A3A; --success-bg:#E8F5EC;
   --warning:#7A4F00; --warning-bg:#FFF4D6; --warning-border:#E8C268;
@@ -16,9 +16,10 @@
   --info:#1F5FBF; --info-bg:#EAF1FC;
   --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --r-sm:4px; --r-md:6px; --r-lg:8px;
+  --r-sm:4px; --r-md:8px; --r-lg:12px;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
-  --shadow-overlay:0 8px 24px rgba(31,35,40,.12),0 2px 6px rgba(31,35,40,.08);
+  --shadow-overlay:0 12px 32px rgba(17,24,39,.14),0 2px 6px rgba(17,24,39,.08);
+  --shadow-card:0 1px 2px rgba(17,24,39,.05),0 1px 3px rgba(17,24,39,.04);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -271,6 +272,54 @@ footer{border-top:1px solid var(--border);padding:var(--s5) 0 var(--s7);color:va
   .list-item{grid-template-columns:1fr}
   .dialog-stage{padding:var(--s6) var(--s3)}
 }
+
+/* clean & professional refresh (2026-12-12): mirrors app/globals.css */
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 15px/1.55 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:var(--r-md);border:1px solid transparent;font:600 15px/1 var(--font);cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color .15s ease-out,border-color .15s ease-out}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 1px 2px rgba(11,110,99,.25),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn-secondary{background:var(--bg);color:var(--ink);border-color:var(--border);box-shadow:var(--shadow-card)}
+.btn-secondary:hover{background:var(--surface-subtle);border-color:var(--border-strong)}
+.btn-sm{height:32px;padding:0 12px;font-size:14px}
+.field{display:flex;flex-direction:column;gap:6px;width:100%;max-width:400px;border:0;padding:0;margin:0;min-width:0}
+.field label,.field .label,.field legend{font-size:14px;font-weight:600;padding:0}
+.field .hint{font-size:13px;color:var(--ink-muted)}
+.input,.select,.textarea{width:100%;height:42px;padding:0 12px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--bg);color:var(--ink);font:15px var(--font);box-shadow:inset 0 1px 1px rgba(17,24,39,.03);caret-color:var(--accent)}
+.textarea{height:96px;padding:10px 12px;resize:vertical;line-height:1.5}
+.select-wrap svg{position:absolute;right:12px;top:14px;pointer-events:none;color:var(--ink-muted)}
+.error-text{display:flex;gap:6px;align-items:flex-start;font-size:13px;color:var(--danger)}
+.badge{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;line-height:1;white-space:nowrap}
+.listing{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--shadow-card);overflow:hidden;transition:box-shadow .15s,border-color .15s,transform .15s;display:flex;flex-direction:column;color:inherit;text-decoration:none}
+a.listing:hover{border-color:var(--border-strong);box-shadow:0 6px 16px rgba(17,24,39,.08);transform:translateY(-1px)}
+.listing .body{padding:var(--s4);display:flex;flex-direction:column;gap:8px}
+.listing .name{font-weight:650;font-size:16px;line-height:1.35}
+.listing .meta{font-size:13px;color:var(--ink-muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.table-wrap{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--shadow-card);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
+table.data th{background:var(--surface-subtle);font-size:12px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-muted);text-align:left;padding:11px var(--s4);border-bottom:1px solid var(--border);white-space:nowrap}
+table.data td{padding:14px var(--s4);border-bottom:1px solid var(--border);vertical-align:middle}
+table.data .who{font-weight:600}
+table.data .sub{font-size:13px;color:var(--ink-muted)}
+.tab{white-space:nowrap;padding:10px var(--s3);font:550 15px var(--font);color:var(--ink-muted);border:0;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;gap:6px;align-items:center;cursor:pointer;text-decoration:none}
+.filter{height:34px;padding:0 14px;border:1px solid var(--border);border-radius:999px;font:500 14px var(--font);display:inline-flex;align-items:center;color:var(--ink);background:var(--bg);cursor:pointer}
+.filter[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.list{border:1px solid var(--border);border-radius:var(--r-lg);list-style:none;margin:0;padding:0;background:var(--bg);box-shadow:var(--shadow-card)}
+.list-item{display:grid;grid-template-columns:1fr auto;gap:var(--s4);padding:var(--s4) var(--s5);border-bottom:1px solid var(--border);align-items:center}
+.panel{border:1px dashed var(--border-strong);border-radius:var(--r-lg);background:var(--bg);padding:var(--s7) var(--s5);display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s2)}
+.panel .icon{width:48px;height:48px;border-radius:var(--r-lg);background:var(--accent-subtle);display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:var(--s2)}
+.panel h2{font-size:18px;font-weight:650}
+.alert{display:flex;gap:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-lg);border:1px solid}
+.toast{display:inline-flex;align-items:center;gap:var(--s3);background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:10px var(--s4);box-shadow:var(--shadow-overlay);font-size:14px;pointer-events:auto}
+dialog.dialog{border:0;padding:0;background:var(--bg);border-radius:var(--r-lg);box-shadow:var(--shadow-overlay);width:calc(100% - 32px);max-width:440px;color:var(--ink)}
+.photo{width:72px;height:72px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface-subtle);position:relative;display:flex;align-items:center;justify-content:center;color:var(--ink-subtle);overflow:visible}
+.wrap{max-width:1240px}
+section.block{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-card);padding:28px 32px;margin-bottom:24px}
+.topbar{background:var(--bg)}
+.t-display{font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.025em}
+.t-h1{font-size:22px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+.t-h2{font-size:18px;line-height:1.35;font-weight:650}
+.t-body{font-size:15px;line-height:1.55}
+.t-small{font-size:14px;line-height:1.45;color:var(--ink-muted)}
+.t-label{font-size:13px;line-height:1.4;font-weight:600}
+.t-data{font-size:15px;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -291,7 +340,7 @@ footer{border-top:1px solid var(--border);padding:var(--s5) 0 var(--s7);color:va
   <div class="intro">
     <h1>LendLoop style guide</h1>
     <p class="phone-note">On a phone this page leaves out the colour, type, spacing and system-detail sections, hover states, and some secondary examples (small icon buttons, extra field states, two alerts, loading skeletons). They are the same as on desktop; see the desktop view.</p>
-    <p>A plain, functional app look: cool neutrals, one teal accent kept for actions and selection, the system font, hairline borders. Every status is a word with a shape, never colour alone. Listings, names and dates here are sample content.</p>
+    <p>A clean, professional app look: white surfaces on a cool grey canvas, one teal accent kept for actions and selection, the system font, soft card shadows. Every status is a word with a shape, never colour alone. Listings, names and dates here are sample content.</p>
   </div>
 
   <!-- COLOURS -->
@@ -302,18 +351,19 @@ footer{border-top:1px solid var(--border);padding:var(--s5) 0 var(--s7);color:va
       <thead><tr><th style="width:48px"></th><th>Role</th><th>Value</th><th class="hide-sm">Used for</th><th>Contrast</th></tr></thead>
       <tbody>
         <tr class="group-row"><td colspan="5">Neutrals</td></tr>
-        <tr><td><span class="chip" style="background:#FFFFFF"></span></td><td class="swatch-name">Surface</td><td><code>#FFFFFF</code></td><td class="hide-sm muted">Page and card background</td><td>—</td></tr>
-        <tr><td><span class="chip" style="background:#F6F8FA"></span></td><td class="swatch-name">Surface subtle</td><td><code>#F6F8FA</code></td><td class="hide-sm muted">Table headers, dialog footers, row hover</td><td>—</td></tr>
-        <tr><td><span class="chip" style="background:#EEF1F4"></span></td><td class="swatch-name">Surface muted</td><td><code>#EEF1F4</code></td><td class="hide-sm muted">Button hover, disabled fill, neutral badges</td><td>—</td></tr>
-        <tr><td><span class="chip" style="background:#D8DEE4"></span></td><td class="swatch-name">Border</td><td><code>#D8DEE4</code></td><td class="hide-sm muted">Hairlines between rows, card edges</td><td>decorative</td></tr>
-        <tr><td><span class="chip" style="background:#8C959F"></span></td><td class="swatch-name">Border strong</td><td><code>#8C959F</code></td><td class="hide-sm muted">Input and secondary-button edges</td><td>3.0 : 1</td></tr>
-        <tr><td><span class="chip" style="background:#1F2328"></span></td><td class="swatch-name">Ink</td><td><code>#1F2328</code></td><td class="hide-sm muted">Body text, headings</td><td>15.8 : 1</td></tr>
-        <tr><td><span class="chip" style="background:#59636E"></span></td><td class="swatch-name">Ink muted</td><td><code>#59636E</code></td><td class="hide-sm muted">Secondary text, metadata, labels in tables</td><td>6.1 : 1</td></tr>
-        <tr><td><span class="chip" style="background:#6E7781"></span></td><td class="swatch-name">Ink subtle</td><td><code>#6E7781</code></td><td class="hide-sm muted">Placeholders only</td><td>4.6 : 1</td></tr>
+        <tr><td><span class="chip" style="background:#FFFFFF"></span></td><td class="swatch-name">Surface</td><td><code>#FFFFFF</code></td><td class="hide-sm muted">Cards, tables, lists, panels, inputs, dialogs, bars</td><td>—</td></tr>
+        <tr><td><span class="chip" style="background:#F5F6F8"></span></td><td class="swatch-name">Canvas</td><td><code>#F5F6F8</code></td><td class="hide-sm muted">Page background behind every screen</td><td>—</td></tr>
+        <tr><td><span class="chip" style="background:#F7F8FA"></span></td><td class="swatch-name">Surface subtle</td><td><code>#F7F8FA</code></td><td class="hide-sm muted">Table headers, dialog footers, row hover</td><td>—</td></tr>
+        <tr><td><span class="chip" style="background:#EDEFF2"></span></td><td class="swatch-name">Surface muted</td><td><code>#EDEFF2</code></td><td class="hide-sm muted">Nav hover, disabled fill, neutral badges</td><td>—</td></tr>
+        <tr><td><span class="chip" style="background:#DDE1E6"></span></td><td class="swatch-name">Border</td><td><code>#DDE1E6</code></td><td class="hide-sm muted">Hairlines between rows, card edges</td><td>decorative</td></tr>
+        <tr><td><span class="chip" style="background:#8C959F"></span></td><td class="swatch-name">Border strong</td><td><code>#8C959F</code></td><td class="hide-sm muted">Input and checkbox edges, hover edges, dashed empty panels</td><td>3.0 : 1</td></tr>
+        <tr><td><span class="chip" style="background:#111827"></span></td><td class="swatch-name">Ink</td><td><code>#111827</code></td><td class="hide-sm muted">Body text, headings, selected filter fill</td><td>17.7 : 1</td></tr>
+        <tr><td><span class="chip" style="background:#4B5563"></span></td><td class="swatch-name">Ink muted</td><td><code>#4B5563</code></td><td class="hide-sm muted">Secondary text, metadata, labels in tables</td><td>7.6 : 1</td></tr>
+        <tr><td><span class="chip" style="background:#6B7280"></span></td><td class="swatch-name">Ink subtle</td><td><code>#6B7280</code></td><td class="hide-sm muted">Placeholders, side-nav label</td><td>4.8 : 1</td></tr>
         <tr class="group-row"><td colspan="5">Accent</td></tr>
         <tr><td><span class="chip" style="background:#0B6E63"></span></td><td class="swatch-name">Loop teal</td><td><code>#0B6E63</code></td><td class="hide-sm muted">Primary buttons, links, focus ring, selected tab</td><td>6.1 : 1</td></tr>
         <tr><td><span class="chip" style="background:#095A51"></span></td><td class="swatch-name">Loop teal hover</td><td><code>#095A51</code></td><td class="hide-sm muted">Primary hover; <code>#074A43</code> pressed</td><td>7.9 : 1</td></tr>
-        <tr><td><span class="chip" style="background:#E6F4F1"></span></td><td class="swatch-name">Loop teal subtle</td><td><code>#E6F4F1</code></td><td class="hide-sm muted">Selected filter, Trusted Lender badge (ink <code>#0B5E55</code>)</td><td>6.8 : 1</td></tr>
+        <tr><td><span class="chip" style="background:#E6F4F1"></span></td><td class="swatch-name">Loop teal subtle</td><td><code>#E6F4F1</code></td><td class="hide-sm muted">Current nav section, Trusted Lender badge, empty-state icon tile (ink <code>#0B5E55</code>)</td><td>6.8 : 1</td></tr>
         <tr class="group-row"><td colspan="5">Status (text on its tint)</td></tr>
         <tr><td><span class="chip" style="background:#1F7A3A"></span></td><td class="swatch-name">Positive</td><td><code>#1F7A3A</code> / <code>#E8F5EC</code></td><td class="hide-sm muted">Available, Approved, Returned, Accepted</td><td>4.8 : 1</td></tr>
         <tr><td><span class="chip" style="background:#7A4F00"></span></td><td class="swatch-name">Caution</td><td><code>#7A4F00</code> / <code>#FFF4D6</code></td><td class="hide-sm muted">On loan, Pending, Expired</td><td>6.5 : 1</td></tr>
@@ -328,13 +378,13 @@ footer{border-top:1px solid var(--border);padding:var(--s5) 0 var(--s7);color:va
     <h2 id="t-h">Type</h2>
     <p class="lede">One family, the system sans, on a fixed rem scale. Dates, counts and times always use tabular figures.</p>
     <div>
-      <div class="type-row"><div class="code">Display · 28/35 · 600</div><div class="t-display">Borrow a ladder this weekend</div></div>
-      <div class="type-row"><div class="code">Heading 1 · 20/26 · 600</div><div class="t-h1">Incoming requests</div></div>
-      <div class="type-row"><div class="code">Heading 2 · 16/22 · 600</div><div class="t-h2">Cordless drill, 18V</div></div>
-      <div class="type-row"><div class="code">Body · 14/21 · 400</div><div class="t-body">Lightly used, two batteries and a charger. Please bring it back clean; the chuck sticks a little when cold.</div></div>
-      <div class="type-row"><div class="code">Small · 13/19 · 400</div><div class="t-small">Listed by Priya N. · Power tools · Like new</div></div>
-      <div class="type-row"><div class="code">Label · 12/17 · 600</div><div class="t-label">Return by</div></div>
-      <div class="type-row"><div class="code">Data · 14 · tabular</div><div class="t-data">12 Dec 2026 → 15 Dec 2026 &nbsp;·&nbsp; 3 days &nbsp;·&nbsp; 09:30</div></div>
+      <div class="type-row"><div class="code">Display · 32/38 · 700</div><div class="t-display">Borrow a ladder this weekend</div></div>
+      <div class="type-row"><div class="code">Heading 1 · 22/29 · 700</div><div class="t-h1">Incoming requests</div></div>
+      <div class="type-row"><div class="code">Heading 2 · 18/24 · 650</div><div class="t-h2">Cordless drill, 18V</div></div>
+      <div class="type-row"><div class="code">Body · 15/23 · 400</div><div class="t-body">Lightly used, two batteries and a charger. Please bring it back clean; the chuck sticks a little when cold.</div></div>
+      <div class="type-row"><div class="code">Small · 14/20 · 400</div><div class="t-small">Listed by Priya N. · Power tools · Like new</div></div>
+      <div class="type-row"><div class="code">Label · 13/18 · 600</div><div class="t-label">Return by</div></div>
+      <div class="type-row"><div class="code">Data · 15 · tabular</div><div class="t-data">12 Dec 2026 → 15 Dec 2026 &nbsp;·&nbsp; 3 days &nbsp;·&nbsp; 09:30</div></div>
     </div>
   </section>
 
@@ -345,18 +395,18 @@ footer{border-top:1px solid var(--border);padding:var(--s5) 0 var(--s7);color:va
     <div class="two"><div><h3 class="sub">Spacing scale</h3><div class="sp-row"><div class="sp"><span class="space-bar" style="width:4px;height:4px"></span><span class="code">1 · 4</span></div><div class="sp"><span class="space-bar" style="width:8px;height:8px"></span><span class="code">2 · 8</span></div><div class="sp"><span class="space-bar" style="width:12px;height:12px"></span><span class="code">3 · 12</span></div><div class="sp"><span class="space-bar" style="width:16px;height:16px"></span><span class="code">4 · 16</span></div><div class="sp"><span class="space-bar" style="width:24px;height:24px"></span><span class="code">5 · 24</span></div><div class="sp"><span class="space-bar" style="width:32px;height:32px"></span><span class="code">6 · 32</span></div><div class="sp"><span class="space-bar" style="width:48px;height:48px"></span><span class="code">7 · 48</span></div><div class="sp"><span class="space-bar" style="width:64px;height:64px"></span><span class="code">8 · 64</span></div></div><h3 class="sub" style="margin-top:var(--s5)">Corner radius</h3>
     <div class="radius-set">
       <div style="border-radius:4px">sm · 4</div>
-      <div style="border-radius:6px">md · 6</div>
-      <div style="border-radius:8px">lg · 8</div>
+      <div style="border-radius:8px">md · 8</div>
+      <div style="border-radius:12px">lg · 12</div>
       <div style="border-radius:999px;justify-content:center">full</div>
     </div>
-    <p class="small muted" style="margin-top:var(--s3)">Controls use md (6): buttons, inputs, selects. Surfaces that hold controls use lg (8), so a button never has the same corner as the card around it: cards, tables, lists, alerts, dialogs. sm (4): checkboxes. full: badges, filters, avatars.</p>
+    <p class="small muted" style="margin-top:var(--s3)">Controls use md (8): buttons, inputs, selects. Surfaces that hold controls use lg (12), so a button never has the same corner as the card around it: cards, tables, lists, alerts, dialogs. sm (4): checkboxes. full: badges, filters, avatars.</p>
     </div><div><h3 class="sub">System details</h3>
     <table class="badge-table sysd">
       <tr><td>Focus</td><td>2px solid teal outline, 2px offset, on every control and card (red on destructive). Inputs also turn their border teal.</td></tr>
-      <tr><td>Shadow</td><td>Overlays only (dialog, toast, menus): <code>0 8px 24px rgba(31,35,40,.12), 0 2px 6px rgba(31,35,40,.08)</code>. Everything else is flat with 1px borders.</td></tr>
+      <tr><td>Shadow</td><td>Two depths. Card (cards, tables, lists, secondary buttons): <code>0 1px 2px rgba(17,24,39,.05), 0 1px 3px rgba(17,24,39,.04)</code>. Overlay (dialog, toast, menus): <code>0 12px 32px rgba(17,24,39,.14), 0 2px 6px rgba(17,24,39,.08)</code>. Listing cards lift 1px on hover.</td></tr>
       <tr><td>Icons</td><td>Outline icons on a 24px grid, 2px stroke, round caps; shown at 12, 14, 16 or 20px in currentColor.</td></tr>
-      <tr><td>Breakpoint</td><td>720px. Below it: one column, bottom tab bar, tables scroll sideways in their frame.</td></tr>
-      <tr><td>Motion</td><td>150ms ease-out on colour and border only. No entrance animations.</td></tr>
+      <tr><td>Breakpoint</td><td>900px: Admin side navigation becomes tabs. 720px: one column, bottom tab bar, tables scroll sideways in their frame.</td></tr>
+      <tr><td>Motion</td><td>150ms ease-out on colour, border and shadow, plus the listing-card lift. No entrance animations.</td></tr>
     </table></div></div>
   </section>
 

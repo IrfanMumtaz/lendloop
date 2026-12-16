@@ -1,0 +1,371 @@
+{
+  "id": "LLinviteEmail001",
+  "name": "invitation-email",
+  "active": true,
+  "nodes": [
+    {
+      "id": "9052a341-0a2b-52f0-8055-4d3f68b421ca",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "invitation-email",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "webhookId": "82aeab81-9345-5eda-9bb0-ae4f9422ec9c"
+    },
+    {
+      "id": "71e1fe19-e842-57e4-8c00-910d32b9b997",
+      "name": "Verify signature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Verify the X-LendLoop signature over the raw body (patterns/api-conventions.md \u00a74).\nconst crypto = require('crypto');\nconst item = $input.first();\nlet raw;\ntry {\n  raw = (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8');\n} catch (e) {\n  raw = JSON.stringify(item.json.body); // same bytes: Convex sends JSON.stringify output\n}\nconst h = item.json.headers || {};\nconst ts = String(h['x-lendloop-timestamp'] || '');\nconst sig = String(h['x-lendloop-signature'] || '');\nlet valid = /^\\d{1,12}$/.test(ts) && Math.abs(Date.now() / 1000 - Number(ts)) <= 300;\nif (valid) {\n  const expected = 'sha256=' + crypto.createHmac('sha256', $env.LENDLOOP_TO_N8N_SECRET).update(ts + '.' + raw).digest('hex');\n  const a = Buffer.from(expected), b = Buffer.from(sig);\n  valid = a.length === b.length && crypto.timingSafeEqual(a, b);\n}\nlet body = {};\ntry { body = JSON.parse(raw); } catch (e) { valid = false; }\nreturn [{ json: { valid, body } }];\n"
+      }
+    },
+    {
+      "id": "7dac68b3-dda5-52a7-be1e-90fc0bed0b08",
+      "name": "Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.valid }}",
+              "value2": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "9114b8bb-4133-5e95-9fd2-c685f6bd66b2",
+      "name": "Respond 401",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        660,
+        460
+      ],
+      "parameters": {
+        "respondWith": "noData",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    },
+    {
+      "id": "d12a0327-fef9-57f1-b50c-2fd9cef11367",
+      "name": "Respond 202",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ executionId: $execution.id }) }}",
+        "options": {
+          "responseCode": 202
+        }
+      }
+    },
+    {
+      "id": "0f8853d1-e339-5547-afab-b601345b953c",
+      "name": "Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{ json: $('Verify signature').first().json.body }];\n"
+      }
+    },
+    {
+      "id": "dfc8ffab-6649-5ab0-a990-be86924f89c9",
+      "name": "Compose invitation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const p = $input.first().json;\nconst by = (p.invitedBy && p.invitedBy.displayName) || 'An Admin';\nconst until = new Date(p.expiresAt).toISOString().slice(0, 16).replace('T', ' ') + ' UTC';\nreturn [{ json: { runId: p.runId, to: p.recipient.email, subject: 'You\\'re invited to be a LendLoop Admin',\n  text: 'Hi,\\n\\n' + by + ' invited you to help run LendLoop as an Admin.\\n\\nSign in with this email address at ' + p.signInUrl + ' before ' + until + ' to accept.\\n\\n\u2014 LendLoop' } }];\n"
+      }
+    },
+    {
+      "id": "46d80b9d-5081-55da-82ec-d087e8290073",
+      "name": "Send email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1320,
+        300
+      ],
+      "parameters": {
+        "fromEmail": "={{ $env.MAIL_FROM }}",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "smtp": {
+          "id": "LLsmtpCredent001",
+          "name": "LendLoop SMTP"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "2033911c-9fe3-55f9-a8c4-20fda7ec2167",
+      "name": "Email sent",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const json = $json;\nreturn { json: { payload: { runId: $('Compose invitation').item.json.runId, part: 'email', outcome: 'sent', executionId: $execution.id } } };\n"
+      }
+    },
+    {
+      "id": "2d54d900-9af3-5a05-a5c4-33893744b02f",
+      "name": "Email failed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        380
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const json = $json;\nreturn { json: { payload: { runId: $('Compose invitation').item.json.runId, part: 'email', outcome: 'failed', error: String((json.error && (json.error.message || json.error)) || 'SMTP error').slice(0, 300), executionId: $execution.id } } };\n"
+      }
+    },
+    {
+      "id": "aadb6ac5-ffa4-5b0c-be9e-a799fe91d02b",
+      "name": "Sign write-back",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Sign each write-back (or fetch) body; the HTTP node sends this exact string (api-conventions \u00a74).\nconst crypto = require('crypto');\nreturn $input.all().map(({ json }) => {\n  const raw = JSON.stringify(json.payload);\n  const ts = String(Math.floor(Date.now() / 1000));\n  const sig = 'sha256=' + crypto.createHmac('sha256', $env.N8N_TO_LENDLOOP_SECRET).update(ts + '.' + raw).digest('hex');\n  return { json: { raw, ts, sig } };\n});\n"
+      }
+    },
+    {
+      "id": "3139ef1f-72d9-55cc-a91b-99db263cb68e",
+      "name": "Write back",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1980,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CONVEX_HTTP_BASE_URL }}/automation/write-back",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-LendLoop-Timestamp",
+              "value": "={{ $json.ts }}"
+            },
+            {
+              "name": "X-LendLoop-Signature",
+              "value": "={{ $json.sig }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.raw }}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Verify signature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify signature": {
+      "main": [
+        [
+          {
+            "node": "Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid?": {
+      "main": [
+        [
+          {
+            "node": "Respond 202",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 401",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond 202": {
+      "main": [
+        [
+          {
+            "node": "Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Payload": {
+      "main": [
+        [
+          {
+            "node": "Compose invitation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compose invitation": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send email": {
+      "main": [
+        [
+          {
+            "node": "Email sent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email sent": {
+      "main": [
+        [
+          {
+            "node": "Sign write-back",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email failed": {
+      "main": [
+        [
+          {
+            "node": "Sign write-back",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign write-back": {
+      "main": [
+        [
+          {
+            "node": "Write back",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC",
+    "errorWorkflow": "LLerrorReporter1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "tags": [],
+  "versionId": "f2e1d251-3a00-5ce8-ac3b-5ccddbbe46c7"
+}

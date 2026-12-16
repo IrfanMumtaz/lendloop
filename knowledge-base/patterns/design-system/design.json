@@ -22,7 +22,7 @@
       "surface-subtle": {
         "role": "neutral",
         "displayName": "Surface Subtle",
-        "canonical": "#F6F8FA",
+        "canonical": "#F7F8FA",
         "tonalRamp": [
           "oklch(15.0% 0.0034 247.9)",
           "oklch(26.4% 0.0034 247.9)",
@@ -37,7 +37,7 @@
       "surface-muted": {
         "role": "neutral",
         "displayName": "Surface Muted",
-        "canonical": "#EEF1F4",
+        "canonical": "#EDEFF2",
         "tonalRamp": [
           "oklch(15.0% 0.0052 247.9)",
           "oklch(26.4% 0.0052 247.9)",
@@ -52,7 +52,7 @@
       "border": {
         "role": "neutral",
         "displayName": "Border",
-        "canonical": "#D8DEE4",
+        "canonical": "#DDE1E6",
         "tonalRamp": [
           "oklch(15.0% 0.0105 247.9)",
           "oklch(26.4% 0.0105 247.9)",
@@ -82,7 +82,7 @@
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#1F2328",
+        "canonical": "#111827",
         "tonalRamp": [
           "oklch(15.0% 0.0111 254.0)",
           "oklch(26.4% 0.0111 254.0)",
@@ -97,7 +97,7 @@
       "ink-muted": {
         "role": "neutral",
         "displayName": "Ink Muted",
-        "canonical": "#59636E",
+        "canonical": "#4B5563",
         "tonalRamp": [
           "oklch(15.0% 0.0215 250.8)",
           "oklch(26.4% 0.0215 250.8)",
@@ -112,7 +112,7 @@
       "ink-subtle": {
         "role": "neutral",
         "displayName": "Ink Subtle",
-        "canonical": "#6E7781",
+        "canonical": "#6B7280",
         "tonalRamp": [
           "oklch(15.0% 0.0189 251.0)",
           "oklch(26.4% 0.0189 251.0)",
@@ -353,11 +353,11 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Page title, once per screen; 24px below 720px."
+        "purpose": "Page title, once per screen; 26px below 720px."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section headings such as Incoming requests."
+        "purpose": "Admin section headings (22px, 700); other section headings use 650 at 18px."
       },
       "title": {
         "displayName": "Title",
@@ -386,9 +386,19 @@
     },
     "shadows": [
       {
+        "name": "card",
+        "value": "0 1px 2px rgba(17,24,39,.05), 0 1px 3px rgba(17,24,39,.04)",
+        "purpose": "Cards, tables, lists, form cards, secondary buttons, the current Admin side-nav item."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 6px 16px rgba(17,24,39,.08)",
+        "purpose": "Listing cards on hover, with a 1px lift."
+      },
+      {
         "name": "overlay",
-        "value": "0 8px 24px rgba(31,35,40,.12), 0 2px 6px rgba(31,35,40,.08)",
-        "purpose": "Dialogs, toasts and menus only; everything else is flat."
+        "value": "0 12px 32px rgba(17,24,39,.14), 0 2px 6px rgba(17,24,39,.08)",
+        "purpose": "Dialogs, toasts and menus."
       },
       {
         "name": "scrim",
@@ -400,14 +410,19 @@
       {
         "name": "state-change",
         "value": "150ms ease-out",
-        "purpose": "Colour and border transitions only; no entrance animations, no lifts."
+        "purpose": "Colour, border and shadow transitions, plus the 1px lift on listing cards; no entrance animations."
       }
     ],
     "breakpoints": [
       {
+        "name": "admin-nav",
+        "value": "900px",
+        "purpose": "max-width 900px: the Admin side navigation becomes a scrolling tab strip."
+      },
+      {
         "name": "phone",
         "value": "720px",
-        "purpose": "max-width 720px: one column, bottom tab bar, tables scroll sideways in their frame, Display drops to 24px."
+        "purpose": "max-width 720px: one column, bottom tab bar, tables scroll sideways in their frame, Display drops to 26px."
       }
     ],
     "focus": {
@@ -517,7 +532,7 @@
       "refersTo": "button-primary",
       "description": "The one filled teal action per view.",
       "html": "<button class=\"ds-btn ds-btn-primary\">Request to borrow</button>",
-      "css": ":host{--bg:#FFFFFF;--surface-subtle:#F6F8FA;--surface-muted:#EEF1F4;--border:#D8DEE4;--border-strong:#8C959F;--ink:#1F2328;--ink-muted:#59636E;--ink-subtle:#6E7781;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:6px;--r-lg:8px;--shadow-overlay:0 8px 24px rgba(31,35,40,.12),0 2px 6px rgba(31,35,40,.08)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--r-md);border:1px solid transparent;font:500 14px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background-color .15s ease-out,border-color .15s ease-out} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-btn[disabled]{background:var(--surface-muted);color:#8C959F;border-color:var(--surface-muted);cursor:not-allowed} .ds-btn-primary{background:var(--accent);color:#fff} .ds-btn-primary:hover{background:var(--accent-hover)} .ds-btn-primary:active{background:var(--accent-active)}"
+      "css": ":host{--bg:#FFFFFF;--canvas:#F5F6F8;--surface-subtle:#F7F8FA;--surface-muted:#EDEFF2;--border:#DDE1E6;--border-strong:#8C959F;--ink:#111827;--ink-muted:#4B5563;--ink-subtle:#6B7280;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:8px;--r-lg:12px;--shadow-card:0 1px 2px rgba(17,24,39,.05),0 1px 3px rgba(17,24,39,.04);--shadow-overlay:0 12px 32px rgba(17,24,39,.14),0 2px 6px rgba(17,24,39,.08)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:var(--r-md);border:1px solid transparent;font:600 15px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background-color .15s ease-out,border-color .15s ease-out} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-btn[disabled]{background:var(--surface-muted);color:#8C959F;border-color:var(--surface-muted);cursor:not-allowed} .ds-btn-primary{background:var(--accent);color:#fff} .ds-btn-primary:hover{background:var(--accent-hover)} .ds-btn-primary:active{background:var(--accent-active)}"
     },
     {
       "name": "Secondary Button",
@@ -525,7 +540,7 @@
       "refersTo": "button-secondary",
       "description": "Outlined neutral action, e.g. Edit listing or Decline.",
       "html": "<button class=\"ds-btn ds-btn-secondary\">Edit listing</button>",
-      "css": ":host{--bg:#FFFFFF;--surface-subtle:#F6F8FA;--surface-muted:#EEF1F4;--border:#D8DEE4;--border-strong:#8C959F;--ink:#1F2328;--ink-muted:#59636E;--ink-subtle:#6E7781;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:6px;--r-lg:8px;--shadow-overlay:0 8px 24px rgba(31,35,40,.12),0 2px 6px rgba(31,35,40,.08)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--r-md);border:1px solid transparent;font:500 14px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background-color .15s ease-out,border-color .15s ease-out} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-btn[disabled]{background:var(--surface-muted);color:#8C959F;border-color:var(--surface-muted);cursor:not-allowed} .ds-btn-secondary{background:var(--bg);color:var(--ink);border-color:var(--border-strong)} .ds-btn-secondary:hover{background:var(--surface-muted)}"
+      "css": ":host{--bg:#FFFFFF;--canvas:#F5F6F8;--surface-subtle:#F7F8FA;--surface-muted:#EDEFF2;--border:#DDE1E6;--border-strong:#8C959F;--ink:#111827;--ink-muted:#4B5563;--ink-subtle:#6B7280;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:8px;--r-lg:12px;--shadow-card:0 1px 2px rgba(17,24,39,.05),0 1px 3px rgba(17,24,39,.04);--shadow-overlay:0 12px 32px rgba(17,24,39,.14),0 2px 6px rgba(17,24,39,.08)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:var(--r-md);border:1px solid transparent;font:600 15px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background-color .15s ease-out,border-color .15s ease-out} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-btn[disabled]{background:var(--surface-muted);color:#8C959F;border-color:var(--surface-muted);cursor:not-allowed} .ds-btn-secondary{background:var(--bg);color:var(--ink);border-color:var(--border);box-shadow:var(--shadow-card)} .ds-btn-secondary:hover{background:var(--surface-subtle);border-color:var(--border-strong)}"
     },
     {
       "name": "Destructive Button",
@@ -533,7 +548,7 @@
       "refersTo": "button-danger",
       "description": "Outlined red in a view; solid red only as a dialog's confirm.",
       "html": "<div style=\"display:flex;gap:12px\"><button class=\"ds-btn ds-btn-danger\">Cancel loan</button><button class=\"ds-btn ds-btn-danger-solid\">Yes, cancel loan</button></div>",
-      "css": ":host{--bg:#FFFFFF;--surface-subtle:#F6F8FA;--surface-muted:#EEF1F4;--border:#D8DEE4;--border-strong:#8C959F;--ink:#1F2328;--ink-muted:#59636E;--ink-subtle:#6E7781;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:6px;--r-lg:8px;--shadow-overlay:0 8px 24px rgba(31,35,40,.12),0 2px 6px rgba(31,35,40,.08)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--r-md);border:1px solid transparent;font:500 14px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background-color .15s ease-out,border-color .15s ease-out} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-btn[disabled]{background:var(--surface-muted);color:#8C959F;border-color:var(--surface-muted);cursor:not-allowed} .ds-btn-danger{background:var(--bg);color:var(--danger);border-color:#E3A29C} .ds-btn-danger:hover{background:var(--danger-bg)} .ds-btn-danger-solid{background:var(--danger);color:#fff} .ds-btn-danger-solid:hover{background:var(--danger-hover)} .ds-btn-danger:focus-visible,.ds-btn-danger-solid:focus-visible{outline-color:var(--danger)}"
+      "css": ":host{--bg:#FFFFFF;--canvas:#F5F6F8;--surface-subtle:#F7F8FA;--surface-muted:#EDEFF2;--border:#DDE1E6;--border-strong:#8C959F;--ink:#111827;--ink-muted:#4B5563;--ink-subtle:#6B7280;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:8px;--r-lg:12px;--shadow-card:0 1px 2px rgba(17,24,39,.05),0 1px 3px rgba(17,24,39,.04);--shadow-overlay:0 12px 32px rgba(17,24,39,.14),0 2px 6px rgba(17,24,39,.08)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:var(--r-md);border:1px solid transparent;font:600 15px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background-color .15s ease-out,border-color .15s ease-out} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-btn[disabled]{background:var(--surface-muted);color:#8C959F;border-color:var(--surface-muted);cursor:not-allowed} .ds-btn-danger{background:var(--bg);color:var(--danger);border-color:#E3A29C} .ds-btn-danger:hover{background:var(--danger-bg)} .ds-btn-danger-solid{background:var(--danger);color:#fff} .ds-btn-danger-solid:hover{background:var(--danger-hover)} .ds-btn-danger:focus-visible,.ds-btn-danger-solid:focus-visible{outline-color:var(--danger)}"
     },
     {
       "name": "Text Field",
@@ -541,7 +556,7 @@
       "refersTo": "input",
       "description": "Label above, counter on the label line, hint below; teal outline and border on focus.",
       "html": "<div class=\"ds-field\"><div class=\"ds-row\"><label for=\"ds-n\">Tool name</label><span class=\"ds-hint\">0 / 60</span></div><input class=\"ds-input\" id=\"ds-n\" placeholder=\"e.g. Cordless drill\"><span class=\"ds-hint\">Up to 60 characters.</span></div>",
-      "css": ":host{--bg:#FFFFFF;--surface-subtle:#F6F8FA;--surface-muted:#EEF1F4;--border:#D8DEE4;--border-strong:#8C959F;--ink:#1F2328;--ink-muted:#59636E;--ink-subtle:#6E7781;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:6px;--r-lg:8px;--shadow-overlay:0 8px 24px rgba(31,35,40,.12),0 2px 6px rgba(31,35,40,.08)} .ds-field{display:flex;flex-direction:column;gap:6px;max-width:320px;font-family:var(--font)} .ds-row{display:flex;justify-content:space-between} .ds-field label{font-size:13px;font-weight:600;color:var(--ink)} .ds-hint{font-size:12px;color:var(--ink-muted)} .ds-input{height:36px;padding:0 10px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--bg);color:var(--ink);font:14px var(--font);caret-color:var(--accent)} .ds-input::placeholder{color:var(--ink-subtle)} .ds-input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}"
+      "css": ":host{--bg:#FFFFFF;--canvas:#F5F6F8;--surface-subtle:#F7F8FA;--surface-muted:#EDEFF2;--border:#DDE1E6;--border-strong:#8C959F;--ink:#111827;--ink-muted:#4B5563;--ink-subtle:#6B7280;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:8px;--r-lg:12px;--shadow-card:0 1px 2px rgba(17,24,39,.05),0 1px 3px rgba(17,24,39,.04);--shadow-overlay:0 12px 32px rgba(17,24,39,.14),0 2px 6px rgba(17,24,39,.08)} .ds-field{display:flex;flex-direction:column;gap:6px;max-width:400px;font-family:var(--font)} .ds-row{display:flex;justify-content:space-between} .ds-field label{font-size:14px;font-weight:600;color:var(--ink)} .ds-hint{font-size:13px;color:var(--ink-muted)} .ds-input{height:42px;padding:0 12px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--bg);color:var(--ink);font:15px var(--font);caret-color:var(--accent)} .ds-input::placeholder{color:var(--ink-subtle)} .ds-input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}"
     },
     {
       "name": "Status Badges",
@@ -549,7 +564,7 @@
       "refersTo": "badge-positive",
       "description": "Word plus icon on its own tint; Cancelled and Declined struck through and grey; Overdue shown on an Active loan.",
       "html": "<div class=\"ds-badge-wrap\"><span class=\"ds-badge ds-b-positive\"><svg width=\"8\" height=\"8\" viewBox=\"0 0 8 8\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"4\" r=\"4\" fill=\"currentColor\"/></svg>Available</span><span class=\"ds-badge ds-b-warning\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"  aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>On loan</span><span class=\"ds-badge ds-b-warning\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"3 3\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/></svg>Pending</span><span class=\"ds-badge ds-b-info\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"  aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg>Active</span><span class=\"ds-badge ds-b-danger\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"  aria-hidden=\"true\"><path d=\"M12 3 2 20h20L12 3z\"/><path d=\"M12 10v4M12 17v.5\"/></svg>Overdue · 2 days</span><span class=\"ds-badge ds-b-neutral ds-b-struck\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"  aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m5.6 18.4 12.8-12.8\"/></svg><span>Cancelled</span></span><span class=\"ds-badge ds-b-accent\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"  aria-hidden=\"true\"><path d=\"M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3z\"/><path d=\"m9 12 2 2 4-4\"/></svg>Trusted Lender</span></div>",
-      "css": ":host{--bg:#FFFFFF;--surface-subtle:#F6F8FA;--surface-muted:#EEF1F4;--border:#D8DEE4;--border-strong:#8C959F;--ink:#1F2328;--ink-muted:#59636E;--ink-subtle:#6E7781;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:6px;--r-lg:8px;--shadow-overlay:0 8px 24px rgba(31,35,40,.12),0 2px 6px rgba(31,35,40,.08)} .ds-badge{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font:600 12px/1 var(--font);white-space:nowrap} .ds-b-positive{background:var(--success-bg);color:var(--success)} .ds-b-warning{background:var(--warning-bg);color:var(--warning)} .ds-b-info{background:var(--info-bg);color:var(--info)} .ds-b-danger{background:var(--danger-bg);color:var(--danger)} .ds-b-accent{background:var(--accent-subtle);color:var(--accent-ink)} .ds-b-neutral{background:var(--surface-muted);color:var(--ink-muted)} .ds-b-struck span{text-decoration:line-through;text-decoration-thickness:1px} .ds-badge-wrap{display:flex;flex-wrap:wrap;gap:6px}"
+      "css": ":host{--bg:#FFFFFF;--canvas:#F5F6F8;--surface-subtle:#F7F8FA;--surface-muted:#EDEFF2;--border:#DDE1E6;--border-strong:#8C959F;--ink:#111827;--ink-muted:#4B5563;--ink-subtle:#6B7280;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:8px;--r-lg:12px;--shadow-card:0 1px 2px rgba(17,24,39,.05),0 1px 3px rgba(17,24,39,.04);--shadow-overlay:0 12px 32px rgba(17,24,39,.14),0 2px 6px rgba(17,24,39,.08)} .ds-badge{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;font:600 12px/1 var(--font);white-space:nowrap} .ds-b-positive{background:var(--success-bg);color:var(--success)} .ds-b-warning{background:var(--warning-bg);color:var(--warning)} .ds-b-info{background:var(--info-bg);color:var(--info)} .ds-b-danger{background:var(--danger-bg);color:var(--danger)} .ds-b-accent{background:var(--accent-subtle);color:var(--accent-ink)} .ds-b-neutral{background:var(--surface-muted);color:var(--ink-muted)} .ds-b-struck span{text-decoration:line-through;text-decoration-thickness:1px} .ds-badge-wrap{display:flex;flex-wrap:wrap;gap:6px}"
     },
     {
       "name": "Filter Chips",
@@ -557,15 +572,15 @@
       "refersTo": "filter-chip",
       "description": "Category and view filters; selected takes the teal subtle fill.",
       "html": "<div style=\"display:flex;gap:6px;flex-wrap:wrap\"><button class=\"ds-filter ds-on\" aria-pressed=\"true\">All</button><button class=\"ds-filter\" aria-pressed=\"false\">Power tools</button><button class=\"ds-filter\" aria-pressed=\"false\">Garden</button></div>",
-      "css": ":host{--bg:#FFFFFF;--surface-subtle:#F6F8FA;--surface-muted:#EEF1F4;--border:#D8DEE4;--border-strong:#8C959F;--ink:#1F2328;--ink-muted:#59636E;--ink-subtle:#6E7781;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:6px;--r-lg:8px;--shadow-overlay:0 8px 24px rgba(31,35,40,.12),0 2px 6px rgba(31,35,40,.08)} .ds-filter{height:28px;padding:0 10px;border:1px solid var(--border);border-radius:999px;font:13px var(--font);background:var(--bg);color:var(--ink);cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out} .ds-filter:hover{border-color:var(--border-strong)} .ds-filter:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-filter.ds-on{background:var(--accent-subtle);border-color:#9FD3C9;color:var(--accent-ink);font-weight:600}"
+      "css": ":host{--bg:#FFFFFF;--canvas:#F5F6F8;--surface-subtle:#F7F8FA;--surface-muted:#EDEFF2;--border:#DDE1E6;--border-strong:#8C959F;--ink:#111827;--ink-muted:#4B5563;--ink-subtle:#6B7280;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:8px;--r-lg:12px;--shadow-card:0 1px 2px rgba(17,24,39,.05),0 1px 3px rgba(17,24,39,.04);--shadow-overlay:0 12px 32px rgba(17,24,39,.14),0 2px 6px rgba(17,24,39,.08)} .ds-filter{height:34px;padding:0 14px;border:1px solid var(--border);border-radius:999px;font:500 14px var(--font);background:var(--bg);color:var(--ink);cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out} .ds-filter:hover{border-color:var(--border-strong)} .ds-filter:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-filter.ds-on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}"
     },
     {
       "name": "Listing Card",
       "kind": "card",
       "refersTo": "listing-card",
-      "description": "Flat bordered card on the board; the whole card is the link.",
+      "description": "Bordered white card with the card shadow on the board; lifts 1px on hover; the whole card is the link.",
       "html": "<a class=\"ds-listing\" href=\"#\"><div class=\"ds-thumb\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"  aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"m21 16-5-5-9 9\"/></svg></div><div class=\"ds-body\"><div class=\"ds-name\">Cordless drill, 18V</div><div class=\"ds-meta\">Power tools · Like new</div><div><span class=\"ds-badge ds-b-positive\"><svg width=\"8\" height=\"8\" viewBox=\"0 0 8 8\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"4\" r=\"4\" fill=\"currentColor\"/></svg>Available</span></div></div></a>",
-      "css": ":host{--bg:#FFFFFF;--surface-subtle:#F6F8FA;--surface-muted:#EEF1F4;--border:#D8DEE4;--border-strong:#8C959F;--ink:#1F2328;--ink-muted:#59636E;--ink-subtle:#6E7781;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:6px;--r-lg:8px;--shadow-overlay:0 8px 24px rgba(31,35,40,.12),0 2px 6px rgba(31,35,40,.08)} .ds-badge{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font:600 12px/1 var(--font);white-space:nowrap} .ds-b-positive{background:var(--success-bg);color:var(--success)} .ds-b-warning{background:var(--warning-bg);color:var(--warning)} .ds-b-info{background:var(--info-bg);color:var(--info)} .ds-b-danger{background:var(--danger-bg);color:var(--danger)} .ds-b-accent{background:var(--accent-subtle);color:var(--accent-ink)} .ds-b-neutral{background:var(--surface-muted);color:var(--ink-muted)} .ds-b-struck span{text-decoration:line-through;text-decoration-thickness:1px} .ds-badge-wrap{display:flex;flex-wrap:wrap;gap:6px} .ds-listing{display:flex;flex-direction:column;width:260px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--bg);overflow:hidden;color:var(--ink);text-decoration:none;font-family:var(--font);transition:border-color .15s ease-out} .ds-listing:hover{border-color:var(--border-strong)} .ds-listing:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-thumb{aspect-ratio:3/2;background:var(--surface-subtle);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--ink-subtle)} .ds-body{padding:12px;display:flex;flex-direction:column;gap:6px} .ds-name{font-weight:600;font-size:14px} .ds-meta{font-size:12px;color:var(--ink-muted)}"
+      "css": ":host{--bg:#FFFFFF;--canvas:#F5F6F8;--surface-subtle:#F7F8FA;--surface-muted:#EDEFF2;--border:#DDE1E6;--border-strong:#8C959F;--ink:#111827;--ink-muted:#4B5563;--ink-subtle:#6B7280;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:8px;--r-lg:12px;--shadow-card:0 1px 2px rgba(17,24,39,.05),0 1px 3px rgba(17,24,39,.04);--shadow-overlay:0 12px 32px rgba(17,24,39,.14),0 2px 6px rgba(17,24,39,.08)} .ds-badge{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;font:600 12px/1 var(--font);white-space:nowrap} .ds-b-positive{background:var(--success-bg);color:var(--success)} .ds-b-warning{background:var(--warning-bg);color:var(--warning)} .ds-b-info{background:var(--info-bg);color:var(--info)} .ds-b-danger{background:var(--danger-bg);color:var(--danger)} .ds-b-accent{background:var(--accent-subtle);color:var(--accent-ink)} .ds-b-neutral{background:var(--surface-muted);color:var(--ink-muted)} .ds-b-struck span{text-decoration:line-through;text-decoration-thickness:1px} .ds-badge-wrap{display:flex;flex-wrap:wrap;gap:6px} .ds-listing{display:flex;flex-direction:column;width:260px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--shadow-card);overflow:hidden;color:var(--ink);text-decoration:none;font-family:var(--font);transition:border-color .15s ease-out,box-shadow .15s ease-out,transform .15s ease-out} .ds-listing:hover{border-color:var(--border-strong);box-shadow:0 6px 16px rgba(17,24,39,.08);transform:translateY(-1px)} .ds-listing:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-thumb{aspect-ratio:3/2;background:var(--surface-subtle);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--ink-subtle)} .ds-body{padding:16px;display:flex;flex-direction:column;gap:8px} .ds-name{font-weight:650;font-size:16px} .ds-meta{font-size:13px;color:var(--ink-muted)}"
     },
     {
       "name": "Request Row",
@@ -573,15 +588,15 @@
       "refersTo": "list-row",
       "description": "Rows, not cards, for things you act on; actions at the row's end.",
       "html": "<div class=\"ds-list\"><div class=\"ds-item\"><div><div class=\"ds-title\">Cordless drill, 18V</div><div class=\"ds-sub\">Sam K. wants it 12 Dec → 15 Dec 2026 · sent 2 hours ago</div></div><div class=\"ds-actions\"><button class=\"ds-btn ds-btn-secondary ds-sm\">Decline</button><button class=\"ds-btn ds-btn-primary ds-sm\">Approve</button></div></div></div>",
-      "css": ":host{--bg:#FFFFFF;--surface-subtle:#F6F8FA;--surface-muted:#EEF1F4;--border:#D8DEE4;--border-strong:#8C959F;--ink:#1F2328;--ink-muted:#59636E;--ink-subtle:#6E7781;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:6px;--r-lg:8px;--shadow-overlay:0 8px 24px rgba(31,35,40,.12),0 2px 6px rgba(31,35,40,.08)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--r-md);border:1px solid transparent;font:500 14px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background-color .15s ease-out,border-color .15s ease-out} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-btn[disabled]{background:var(--surface-muted);color:#8C959F;border-color:var(--surface-muted);cursor:not-allowed} .ds-btn-primary{background:var(--accent);color:#fff} .ds-btn-primary:hover{background:var(--accent-hover)} .ds-btn-secondary{background:var(--bg);color:var(--ink);border-color:var(--border-strong)} .ds-btn-secondary:hover{background:var(--surface-muted)} .ds-sm{height:28px;padding:0 10px;font-size:13px} .ds-list{border:1px solid var(--border);border-radius:var(--r-lg);font:14px/1.5 var(--font);font-variant-numeric:tabular-nums;color:var(--ink)} .ds-item{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 16px;align-items:center} .ds-title{font-weight:600} .ds-sub{font-size:13px;color:var(--ink-muted)} .ds-actions{display:flex;gap:8px}"
+      "css": ":host{--bg:#FFFFFF;--canvas:#F5F6F8;--surface-subtle:#F7F8FA;--surface-muted:#EDEFF2;--border:#DDE1E6;--border-strong:#8C959F;--ink:#111827;--ink-muted:#4B5563;--ink-subtle:#6B7280;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:8px;--r-lg:12px;--shadow-card:0 1px 2px rgba(17,24,39,.05),0 1px 3px rgba(17,24,39,.04);--shadow-overlay:0 12px 32px rgba(17,24,39,.14),0 2px 6px rgba(17,24,39,.08)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:var(--r-md);border:1px solid transparent;font:600 15px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background-color .15s ease-out,border-color .15s ease-out} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-btn[disabled]{background:var(--surface-muted);color:#8C959F;border-color:var(--surface-muted);cursor:not-allowed} .ds-btn-primary{background:var(--accent);color:#fff} .ds-btn-primary:hover{background:var(--accent-hover)} .ds-btn-secondary{background:var(--bg);color:var(--ink);border-color:var(--border);box-shadow:var(--shadow-card)} .ds-btn-secondary:hover{background:var(--surface-subtle);border-color:var(--border-strong)} .ds-sm{height:32px;padding:0 12px;font-size:14px} .ds-list{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--bg);box-shadow:var(--shadow-card);font:15px/1.55 var(--font);font-variant-numeric:tabular-nums;color:var(--ink)} .ds-item{display:grid;grid-template-columns:1fr auto;gap:16px;padding:16px 24px;align-items:center} .ds-title{font-weight:600} .ds-sub{font-size:14px;color:var(--ink-muted)} .ds-actions{display:flex;gap:8px}"
     },
     {
       "name": "Top Navigation",
       "kind": "nav",
       "refersTo": "top-bar",
-      "description": "Desktop top bar; the current section underlined in teal. Below 720px it becomes a bottom tab bar.",
+      "description": "Desktop top bar; the current section is a teal-subtle pill. Below 720px it becomes a bottom tab bar.",
       "html": "<div class=\"ds-bar\"><span class=\"ds-mark\">LendLoop</span><nav class=\"ds-nav\" aria-label=\"Main\"><a class=\"ds-on\" href=\"#\" aria-current=\"page\">Board</a><a href=\"#\">My listings</a><a href=\"#\">Requests</a><a href=\"#\">Loans</a></nav></div>",
-      "css": ":host{--bg:#FFFFFF;--surface-subtle:#F6F8FA;--surface-muted:#EEF1F4;--border:#D8DEE4;--border-strong:#8C959F;--ink:#1F2328;--ink-muted:#59636E;--ink-subtle:#6E7781;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:6px;--r-lg:8px;--shadow-overlay:0 8px 24px rgba(31,35,40,.12),0 2px 6px rgba(31,35,40,.08)} .ds-bar{display:flex;align-items:center;gap:24px;height:52px;padding:0 16px;border-bottom:1px solid var(--border);background:var(--bg);font:14px var(--font)} .ds-mark{font-weight:700;font-size:16px;letter-spacing:-.02em;color:var(--ink)} .ds-nav{display:flex;gap:4px;height:100%} .ds-nav a{display:flex;align-items:center;padding:0 10px;color:var(--ink-muted);text-decoration:none;font-weight:500;border-bottom:2px solid transparent;transition:color .15s ease-out} .ds-nav a:hover{color:var(--ink)} .ds-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-nav a.ds-on{color:var(--ink);border-bottom-color:var(--accent)}"
+      "css": ":host{--bg:#FFFFFF;--canvas:#F5F6F8;--surface-subtle:#F7F8FA;--surface-muted:#EDEFF2;--border:#DDE1E6;--border-strong:#8C959F;--ink:#111827;--ink-muted:#4B5563;--ink-subtle:#6B7280;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:8px;--r-lg:12px;--shadow-card:0 1px 2px rgba(17,24,39,.05),0 1px 3px rgba(17,24,39,.04);--shadow-overlay:0 12px 32px rgba(17,24,39,.14),0 2px 6px rgba(17,24,39,.08)} .ds-bar{display:flex;align-items:center;gap:24px;height:60px;padding:0 16px;border-bottom:1px solid var(--border);background:var(--bg);font:14px var(--font)} .ds-mark{font-weight:700;font-size:16px;letter-spacing:-.02em;color:var(--ink)} .ds-nav{display:flex;gap:2px;align-items:center} .ds-nav a{display:flex;align-items:center;height:36px;padding:0 12px;border-radius:var(--r-md);color:var(--ink-muted);text-decoration:none;font-weight:550;transition:color .15s ease-out,background-color .15s ease-out} .ds-nav a:hover{color:var(--ink);background:var(--surface-muted)} .ds-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-nav a.ds-on{color:var(--accent-ink);background:var(--accent-subtle)}"
     },
     {
       "name": "Confirm Dialog",
@@ -589,19 +604,19 @@
       "refersTo": "dialog",
       "description": "Only for actions that can't be undone; the destructive button repeats the verb.",
       "html": "<div class=\"ds-dialog\" role=\"dialog\" aria-labelledby=\"ds-dt\"><div class=\"ds-dh\"><h4 id=\"ds-dt\">Cancel this loan?</h4></div><div class=\"ds-db\">Sam K. won't borrow your cordless drill from 12 to 15 December. We'll email Sam to let them know.</div><div class=\"ds-df\"><button class=\"ds-btn ds-btn-ghost\">Keep loan</button><button class=\"ds-btn ds-btn-danger-solid\">Yes, cancel loan</button></div></div>",
-      "css": ":host{--bg:#FFFFFF;--surface-subtle:#F6F8FA;--surface-muted:#EEF1F4;--border:#D8DEE4;--border-strong:#8C959F;--ink:#1F2328;--ink-muted:#59636E;--ink-subtle:#6E7781;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:6px;--r-lg:8px;--shadow-overlay:0 8px 24px rgba(31,35,40,.12),0 2px 6px rgba(31,35,40,.08)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--r-md);border:1px solid transparent;font:500 14px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background-color .15s ease-out,border-color .15s ease-out} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-btn[disabled]{background:var(--surface-muted);color:#8C959F;border-color:var(--surface-muted);cursor:not-allowed} .ds-btn-ghost{background:transparent;color:var(--ink)} .ds-btn-ghost:hover{background:var(--surface-muted)} .ds-btn-danger-solid{background:var(--danger);color:#fff} .ds-btn-danger-solid:hover{background:var(--danger-hover)} .ds-btn-danger-solid:focus-visible{outline-color:var(--danger)} .ds-dialog{max-width:440px;background:var(--bg);border-radius:var(--r-lg);box-shadow:var(--shadow-overlay);font:14px/1.5 var(--font);color:var(--ink)} .ds-dh{padding:16px 24px 0} .ds-dh h4{margin:0;font-size:16px;font-weight:600} .ds-db{padding:8px 24px 16px;color:var(--ink-muted)} .ds-df{display:flex;justify-content:flex-end;gap:8px;padding:12px 24px;border-top:1px solid var(--border);background:var(--surface-subtle);border-radius:0 0 var(--r-lg) var(--r-lg)}"
+      "css": ":host{--bg:#FFFFFF;--canvas:#F5F6F8;--surface-subtle:#F7F8FA;--surface-muted:#EDEFF2;--border:#DDE1E6;--border-strong:#8C959F;--ink:#111827;--ink-muted:#4B5563;--ink-subtle:#6B7280;--accent:#0B6E63;--accent-hover:#095A51;--accent-active:#074A43;--accent-subtle:#E6F4F1;--accent-ink:#0B5E55;--success:#1F7A3A;--success-bg:#E8F5EC;--warning:#7A4F00;--warning-bg:#FFF4D6;--danger:#B42318;--danger-hover:#9A1D14;--danger-bg:#FDECEA;--info:#1F5FBF;--info-bg:#EAF1FC;--font:ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif;--r-sm:4px;--r-md:8px;--r-lg:12px;--shadow-card:0 1px 2px rgba(17,24,39,.05),0 1px 3px rgba(17,24,39,.04);--shadow-overlay:0 12px 32px rgba(17,24,39,.14),0 2px 6px rgba(17,24,39,.08)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:var(--r-md);border:1px solid transparent;font:600 15px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background-color .15s ease-out,border-color .15s ease-out} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .ds-btn[disabled]{background:var(--surface-muted);color:#8C959F;border-color:var(--surface-muted);cursor:not-allowed} .ds-btn-ghost{background:transparent;color:var(--ink)} .ds-btn-ghost:hover{background:var(--surface-muted)} .ds-btn-danger-solid{background:var(--danger);color:#fff} .ds-btn-danger-solid:hover{background:var(--danger-hover)} .ds-btn-danger-solid:focus-visible{outline-color:var(--danger)} .ds-dialog{max-width:440px;background:var(--bg);border-radius:var(--r-lg);box-shadow:var(--shadow-overlay);font:14px/1.5 var(--font);color:var(--ink)} .ds-dh{padding:16px 24px 0} .ds-dh h4{margin:0;font-size:18px;font-weight:650} .ds-db{padding:8px 24px 16px;color:var(--ink-muted)} .ds-df{display:flex;justify-content:flex-end;gap:8px;padding:12px 24px;border-top:1px solid var(--border);background:var(--surface-subtle);border-radius:0 0 var(--r-lg) var(--r-lg)}"
     }
   ],
   "narrative": {
     "northStar": "The Neighborhood Ledger",
-    "overview": "LendLoop looks like a well-made work tool, not a marketplace. The reference craft is Linear, Notion and GitHub: cool white and grey neutrals, near-black ink, the system UI font, 1px hairline borders and almost no depth. There is no theme, no metaphor and no photography-led styling. The screen is mostly ink on white, divided by hairlines, with one deep teal reserved for what a Neighbor can act on and what is currently selected. The North Star names the stance, not a motif: a ledger is plain, exact and legible, and every row in it can be trusted.\n\nDensity is moderate-to-compact (14px body, 36px controls, 4px spacing base). Rows are the default container for things a Neighbor acts on (borrow requests, loans, Admin tables); flat bordered cards are used only for browsing listings on the board. Every state of a listing, borrow request, loan or invitation is legible at a glance, and status is always a word with its own icon, with colour as reinforcement only (WCAG 2.2 AA, never colour alone).\n\nThe world explicitly rejects the marketplace photo-card grid with soft drop shadows, and any themed or metaphorical decoration.",
+    "overview": "LendLoop looks like a well-made, professional work tool, not a marketplace. The reference craft is Linear, Stripe and GitHub: white surfaces sitting on a cool grey canvas, near-black ink, the system UI font, 1px hairline borders and a soft, shallow card shadow. There is no theme, no metaphor and no photography-led styling. The screen is ink on white panels, with one deep teal reserved for what a Neighbor can act on and what is currently selected. The North Star names the stance, not a motif: a ledger is plain, exact and legible, and every row in it can be trusted.\n\nDensity is comfortable (15px body, 40px buttons, 42px inputs, 4px spacing base). Rows are the default container for things a Neighbor acts on (borrow requests, loans, Admin tables); bordered cards are used only for browsing listings on the board. Every state of a listing, borrow request, loan or invitation is legible at a glance, and status is always a word with its own icon, with colour as reinforcement only (WCAG 2.2 AA, never colour alone).\n\nThe world explicitly rejects the marketplace photo-card grid with heavy, diffuse drop shadows, and any themed or metaphorical decoration.",
     "keyCharacteristics": [
       "Cool neutrals carry the screen; one teal accent marks actions, links, focus and selection.",
       "System UI sans for everything, tabular figures for every date, count and time.",
-      "1px hairline borders and tonal grey fills instead of shadows; shadow only on overlays.",
-      "Two nested corner radii: 6px controls inside 8px containers.",
+      "White surfaces (cards, tables, lists, panels) on a grey canvas, each with a 1px hairline and one soft card shadow; a deeper overlay shadow for what floats.",
+      "Two nested corner radii: 8px controls inside 12px containers.",
       "Status badges: pill, word plus outline icon, tinted background; Cancelled and Declined struck through in grey.",
-      "One breakpoint (720px); below it, one column and a bottom tab bar."
+      "Two breakpoints: 900px (Admin side navigation becomes tabs) and 720px (one column and a bottom tab bar)."
     ],
     "rules": [
       {
@@ -630,8 +645,8 @@
         "section": "layout"
       },
       {
-        "name": "The Overlays-Only Shadow Rule",
-        "body": "Only something that floats above the page (dialog, toast, menu, popover) casts a shadow, and always this one shadow. Cards, buttons, inputs and panels are flat with 1px borders.",
+        "name": "The Two-Shadows Rule",
+        "body": "There are exactly two depths: the soft card shadow for white surfaces at rest, and the overlay shadow for what floats (dialog, toast, menu). Inputs, badges, chips and empty panels have no shadow. Never invent a third.",
         "section": "elevation"
       },
       {
@@ -664,19 +679,19 @@
       "**Do** keep teal to actions, links, focus and selection (The One Teal Rule); everything else is ink, grey and hairline.",
       "**Do** show every status as a word plus its icon on its own tint, and keep Overdue as a badge on an Active loan, with its day count (\"Overdue · 2 days\").",
       "**Do** strike through and grey out Cancelled and Declined.",
-      "**Do** use 6px corners on controls and 8px on the surfaces that hold them; pills only for badges, filter chips, count pills and avatars.",
+      "**Do** use 8px corners on controls and 12px on the surfaces that hold them; pills only for badges, filter chips, count pills and avatars.",
       "**Do** give every control and the listing card the 2px teal focus outline at 2px offset (danger red on destructive controls); inputs also turn their border teal.",
       "**Do** set dates, counts and times in tabular figures, right-aligned in table columns, and name the viewer's timezone where times are shown.",
       "**Do** use rows for borrow requests, loans and Admin records, and the bordered card grid only for browsing listings.",
-      "**Do** limit motion to 150ms ease-out on colour and border.",
+      "**Do** limit motion to 150ms ease-out on colour, border and shadow, plus the 1px lift on listing cards.",
       "**Do** use the Neighbor-facing terms: Neighbor, listing, borrow request, loan, lender, borrower. Never \"user\"."
     ],
     "donts": [
-      "**Don't** build a marketplace photo-card grid with soft drop shadows, or add any theme, metaphor or decorative illustration.",
-      "**Don't** put a shadow on anything that does not float; the overlay shadow is the only shadow.",
+      "**Don't** build a marketplace photo-card grid with heavy, diffuse drop shadows, or add any theme, metaphor or decorative illustration.",
+      "**Don't** use any shadow other than the card shadow and the overlay shadow (and the primary button's own), and never put one on inputs, badges, chips or empty panels.",
       "**Don't** signal status by colour alone, and don't use solid status fills outside the dialog's danger confirm.",
       "**Don't** add a second typeface or load a web font; the system UI stack is the identity.",
-      "**Don't** add entrance animations, lifts on hover, or motion on layout properties.",
+      "**Don't** add entrance animations, lifts on hover (except listing cards), or motion on layout properties.",
       "**Don't** place a destructive button next to the primary action, or use the solid red button outside a confirm dialog.",
       "**Don't** reflow wide tables into stacked cards on phones; let them scroll sideways inside their frame.",
       "**Don't** show Trusted Lender, Blocked, Deactivated or owner details on the public page.",

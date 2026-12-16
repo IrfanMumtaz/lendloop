@@ -1,0 +1,45 @@
+{
+  "name": "lendloop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0 -p 3000",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0 -p 3000",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p convex/tsconfig.json",
+    "test:field": "vitest run --project field",
+    "test:unit": "vitest run --project unit",
+    "test:int": "vitest run --project integration",
+    "test:sys": "vitest run --project system",
+    "test:e2e": "playwright test",
+    "convex:push": "sh scripts/convex-push.sh"
+  },
+  "dependencies": {
+    "@clerk/nextjs": "^7.15.0",
+    "convex": "^1.51.2",
+    "next": "^16.5.1",
+    "react": "~19.3.1",
+    "react-dom": "~19.3.1"
+  },
+  "devDependencies": {
+    "@clerk/backend": "^3.39.0",
+    "@clerk/testing": "^2.3.19",
+    "@edge-runtime/vm": "^5.0.0",
+    "@eslint/eslintrc": "^3.3.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.2.0",
+    "convex-test": "^0.0.76",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.5.1",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "esbuild@0.27.0": true
+  }
+}

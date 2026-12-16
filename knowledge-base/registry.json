@@ -85,7 +85,7 @@
         "ui"
       ],
       "status": "written",
-      "updated": "2026-12-11",
+      "updated": "2026-12-12",
       "assets": [
         "patterns/design-system/design.json",
         "patterns/design-system/style-guide-desktop.png",
@@ -119,7 +119,7 @@
         "interaction"
       ],
       "status": "written",
-      "updated": "2026-12-11"
+      "updated": "2026-12-12"
     },
     "configuration-and-secrets": {
       "file": "patterns/configuration-and-secrets.md",

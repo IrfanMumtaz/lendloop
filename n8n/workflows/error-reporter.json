@@ -1,0 +1,131 @@
+{
+  "id": "LLerrorReporter1",
+  "name": "error-reporter",
+  "active": true,
+  "nodes": [
+    {
+      "id": "ce2eea1f-6686-5b1d-81af-2e40729064a5",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "9e973429-3e43-5fe2-9273-804937277d86",
+      "name": "Failure body",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return $input.all().map(({ json }) => ({ json: { payload: {\n  executionId: String((json.execution && json.execution.id) || ''),\n  workflow: (json.workflow && json.workflow.name) || 'unknown',\n  node: (json.execution && json.execution.lastNodeExecuted) || 'unknown',\n  error: String((json.execution && json.execution.error && json.execution.error.message) || 'unknown error').slice(0, 300),\n} } }));\n"
+      }
+    },
+    {
+      "id": "7880350e-d671-53de-b4e1-a72f35735747",
+      "name": "Sign failure",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Sign each write-back (or fetch) body; the HTTP node sends this exact string (api-conventions \u00a74).\nconst crypto = require('crypto');\nreturn $input.all().map(({ json }) => {\n  const raw = JSON.stringify(json.payload);\n  const ts = String(Math.floor(Date.now() / 1000));\n  const sig = 'sha256=' + crypto.createHmac('sha256', $env.N8N_TO_LENDLOOP_SECRET).update(ts + '.' + raw).digest('hex');\n  return { json: { raw, ts, sig } };\n});\n"
+      }
+    },
+    {
+      "id": "90bc35c9-688a-5027-8763-21cc50950061",
+      "name": "Report failure",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CONVEX_HTTP_BASE_URL }}/automation/failure",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-LendLoop-Timestamp",
+              "value": "={{ $json.ts }}"
+            },
+            {
+              "name": "X-LendLoop-Signature",
+              "value": "={{ $json.sig }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.raw }}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Failure body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Failure body": {
+      "main": [
+        [
+          {
+            "node": "Sign failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign failure": {
+      "main": [
+        [
+          {
+            "node": "Report failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "tags": [],
+  "versionId": "aba59a4b-9957-5366-916f-0c5379416b6a"
+}

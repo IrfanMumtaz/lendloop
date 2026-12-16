@@ -1,0 +1,435 @@
+{
+  "id": "LLreqNotify00001",
+  "name": "request-notification",
+  "active": true,
+  "nodes": [
+    {
+      "id": "f86c95fa-7819-5fe8-8387-86776c93d2e0",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "request-notification",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "webhookId": "758258a2-c71f-59b4-82a4-2d3754939e45"
+    },
+    {
+      "id": "54ed4252-ace2-53f9-aeba-6fe4b9e6ccbb",
+      "name": "Verify signature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Verify the X-LendLoop signature over the raw body (patterns/api-conventions.md \u00a74).\nconst crypto = require('crypto');\nconst item = $input.first();\nlet raw;\ntry {\n  raw = (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8');\n} catch (e) {\n  raw = JSON.stringify(item.json.body); // same bytes: Convex sends JSON.stringify output\n}\nconst h = item.json.headers || {};\nconst ts = String(h['x-lendloop-timestamp'] || '');\nconst sig = String(h['x-lendloop-signature'] || '');\nlet valid = /^\\d{1,12}$/.test(ts) && Math.abs(Date.now() / 1000 - Number(ts)) <= 300;\nif (valid) {\n  const expected = 'sha256=' + crypto.createHmac('sha256', $env.LENDLOOP_TO_N8N_SECRET).update(ts + '.' + raw).digest('hex');\n  const a = Buffer.from(expected), b = Buffer.from(sig);\n  valid = a.length === b.length && crypto.timingSafeEqual(a, b);\n}\nlet body = {};\ntry { body = JSON.parse(raw); } catch (e) { valid = false; }\nreturn [{ json: { valid, body } }];\n"
+      }
+    },
+    {
+      "id": "7b1980ce-33ed-5fc7-b6b0-1df11d20bca6",
+      "name": "Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.valid }}",
+              "value2": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bff42f2a-2844-5cf3-b5f8-ae445a75d9e4",
+      "name": "Respond 401",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        660,
+        460
+      ],
+      "parameters": {
+        "respondWith": "noData",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    },
+    {
+      "id": "ab4f8cc2-491f-5982-8496-cd8d74f205fc",
+      "name": "Respond 202",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ executionId: $execution.id }) }}",
+        "options": {
+          "responseCode": 202
+        }
+      }
+    },
+    {
+      "id": "ca486ea4-f145-55db-8a84-e887cba485a2",
+      "name": "Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{ json: $('Verify signature').first().json.body }];\n"
+      }
+    },
+    {
+      "id": "2aff506c-c54d-54a8-babe-2c7acab6c92a",
+      "name": "Compose message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// One message per run, from the payload only (BR-36, BR-46). Voice: patterns/ui-patterns.md \u00a73.\nconst M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];\nconst day = (d) => { const [y, m, dd] = d.split('-').map(Number); return { y, txt: dd + ' ' + M[m - 1] }; };\nconst range = (r) => {\n  if (!r) return '';\n  const a = day(r.start), b = day(r.end);\n  return a.y === b.y ? a.txt + ' \u2192 ' + b.txt + ' ' + b.y : a.txt + ' ' + a.y + ' \u2192 ' + b.txt + ' ' + b.y;\n};\nconst out = [];\nfor (const { json: p } of $input.all()) {\n  const name = (p.recipient && p.recipient.displayName) || 'there';\n  const other = (p.otherParty && p.otherParty.displayName) || 'A Neighbor';\n  const tool = (p.listing && p.listing.name) || 'the tool';\n  const dates = range(p.dateRange);\n  const reason = p.reason ? '\\nTheir reason: \"' + p.reason + '\"' : '';\n  const T = {\n    requestCreated: ['New borrow request for ' + tool, other + ' would like to borrow your ' + tool + ' for ' + dates + '. Open Requests in LendLoop to approve or decline it.'],\n    requestApproved: [tool + ': request approved', other + ' approved your request to borrow their ' + tool + ' for ' + dates + '. It\\'s now a loan; see Loans in LendLoop.'],\n    requestDeclined: [tool + ': request declined', other + ' declined your request to borrow their ' + tool + ' for ' + dates + '.'],\n    requestAutoDeclined: [tool + ': request declined', 'Your request to borrow ' + tool + ' for ' + dates + ' was declined because the lender approved another request for overlapping days.'],\n    requestCancelledByBorrower: [tool + ': request cancelled', other + ' cancelled their request to borrow your ' + tool + ' for ' + dates + '.' + reason],\n    requestCancelledListingGone: [tool + ': request cancelled', 'Your request to borrow ' + tool + ' for ' + dates + ' was cancelled because the listing is no longer available.'],\n    requestCancelledPartyBlocked: [tool + ': request cancelled', 'The request for ' + tool + ' for ' + dates + ' was cancelled because the other Neighbor is no longer available.'],\n    loanCancelledByLender: [tool + ': loan cancelled', other + ' cancelled the loan of their ' + tool + ' for ' + dates + '.' + reason],\n    loanCancelledByBorrower: [tool + ': loan cancelled', other + ' cancelled their loan of your ' + tool + ' for ' + dates + '.' + reason],\n    loanReturned: [tool + ': marked returned', other + ' marked their ' + tool + ' returned. Thanks for borrowing it back on time.'],\n    overdueReminder: [tool + ' is overdue', 'Your loan of ' + other + '\\'s ' + tool + ' ended on ' + (p.dateRange ? day(p.dateRange.end).txt : 'its end date') + '. Please return it and let them know.'],\n  };\n  const t = T[p.event];\n  if (!t) throw new Error('Unknown event ' + p.event);\n  const message = t[1];\n  for (const part of p.deliver || []) {\n    out.push({ json: { part, runId: p.runId, to: p.recipient.email, subject: t[0], text: 'Hi ' + name + ',\\n\\n' + message + '\\n\\n\u2014 LendLoop', message } });\n  }\n}\nreturn out;\n"
+      }
+    },
+    {
+      "id": "063fdac3-21b5-52a2-9310-da61bf2841a6",
+      "name": "Is email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.part }}",
+              "value2": "email"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "8ed02464-3b8f-501c-86c3-67154c0a9c46",
+      "name": "Send email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1540,
+        180
+      ],
+      "parameters": {
+        "fromEmail": "={{ $env.MAIL_FROM }}",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "smtp": {
+          "id": "LLsmtpCredent001",
+          "name": "LendLoop SMTP"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "0b128b3a-7bf1-56e2-819b-c423556d1ea4",
+      "name": "Email sent",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        100
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const json = $json;\nreturn { json: { payload: { runId: $('Is email?').item.json.runId, part: 'email', outcome: 'sent', executionId: $execution.id } } };\n"
+      }
+    },
+    {
+      "id": "c294e6e7-8d90-5fa2-b166-2ef2a71a12e7",
+      "name": "Email failed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        240
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const json = $json;\nreturn { json: { payload: { runId: $('Is email?').item.json.runId, part: 'email', outcome: 'failed', error: String((json.error && (json.error.message || json.error)) || 'SMTP error').slice(0, 300), executionId: $execution.id } } };\n"
+      }
+    },
+    {
+      "id": "daad2240-0423-57ca-b862-4982b93d2177",
+      "name": "Log written",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        400
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return $input.all().map(({ json }) => ({ json: { payload: { runId: json.runId, part: 'log', outcome: 'written', message: json.message, executionId: $execution.id } } }));\n"
+      }
+    },
+    {
+      "id": "fb54da66-820d-5f02-9a84-dda0c9cf259e",
+      "name": "Sign write-back",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Sign each write-back (or fetch) body; the HTTP node sends this exact string (api-conventions \u00a74).\nconst crypto = require('crypto');\nreturn $input.all().map(({ json }) => {\n  const raw = JSON.stringify(json.payload);\n  const ts = String(Math.floor(Date.now() / 1000));\n  const sig = 'sha256=' + crypto.createHmac('sha256', $env.N8N_TO_LENDLOOP_SECRET).update(ts + '.' + raw).digest('hex');\n  return { json: { raw, ts, sig } };\n});\n"
+      }
+    },
+    {
+      "id": "fbc25b50-effc-5fdc-8307-9662c63b9426",
+      "name": "Write back",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2200,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CONVEX_HTTP_BASE_URL }}/automation/write-back",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-LendLoop-Timestamp",
+              "value": "={{ $json.ts }}"
+            },
+            {
+              "name": "X-LendLoop-Signature",
+              "value": "={{ $json.sig }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.raw }}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Verify signature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify signature": {
+      "main": [
+        [
+          {
+            "node": "Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid?": {
+      "main": [
+        [
+          {
+            "node": "Respond 202",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 401",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond 202": {
+      "main": [
+        [
+          {
+            "node": "Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Payload": {
+      "main": [
+        [
+          {
+            "node": "Compose message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compose message": {
+      "main": [
+        [
+          {
+            "node": "Is email?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is email?": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log written",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send email": {
+      "main": [
+        [
+          {
+            "node": "Email sent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email sent": {
+      "main": [
+        [
+          {
+            "node": "Sign write-back",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email failed": {
+      "main": [
+        [
+          {
+            "node": "Sign write-back",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log written": {
+      "main": [
+        [
+          {
+            "node": "Sign write-back",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign write-back": {
+      "main": [
+        [
+          {
+            "node": "Write back",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC",
+    "errorWorkflow": "LLerrorReporter1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "tags": [],
+  "versionId": "efc3553d-4ba8-5ea8-aa4c-dbc26d1a533c"
+}

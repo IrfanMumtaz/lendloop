@@ -1,0 +1,4 @@
+# End-to-end image: Playwright with Chromium, pinned to the @playwright/test version.
+FROM mcr.microsoft.com/playwright:v1.66.0-noble
+ENV TZ=UTC
+WORKDIR /app

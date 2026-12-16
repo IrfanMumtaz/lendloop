@@ -1,0 +1,141 @@
+# One Compose file, two projects:
+#   docker compose ...                                       -> project "lendloop" (.env)
+#   docker compose -p lendloop-test --env-file .env.test ... -> project "lendloop-test"
+# Commands: knowledge-base/patterns/testing.md. Variables: patterns/configuration-and-secrets.md.
+name: lendloop
+
+x-uid: &uid "${HOST_UID:-1000}:${HOST_GID:-1000}"
+
+services:
+  web:
+    build: .
+    user: *uid
+    working_dir: /app
+    command: npm run dev
+    volumes:
+      - .:/app
+    environment:
+      TZ: UTC
+      HOME: /tmp
+      npm_config_cache: /app/.npm-cache
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:-}
+      CLERK_SECRET_KEY: ${CLERK_SECRET_KEY:-}
+      NEXT_PUBLIC_CONVEX_URL: ${NEXT_PUBLIC_CONVEX_URL:-http://localhost:3210}
+      CONVEX_SELF_HOSTED_URL: http://convex-backend:3210
+      CONVEX_SELF_HOSTED_ADMIN_KEY: ${CONVEX_SELF_HOSTED_ADMIN_KEY:-}
+      ENV_FILE: ${ENV_FILE:-.env}
+      # For system tests (they call the services directly).
+      N8N_TEST_BASE_URL: http://n8n:5678/webhook
+      CONVEX_TEST_HTTP_URL: http://convex-backend:3211
+      MAILPIT_API_URL: http://mailpit:8025
+      LENDLOOP_TO_N8N_SECRET: ${LENDLOOP_TO_N8N_SECRET:-}
+      N8N_TO_LENDLOOP_SECRET: ${N8N_TO_LENDLOOP_SECRET:-}
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      - convex-backend
+
+  convex-backend:
+    image: ghcr.io/convex/convex-backend:latest
+    stop_grace_period: 10s
+    stop_signal: SIGINT
+    volumes:
+      - convex-data:/convex/data
+    environment:
+      TZ: UTC
+      INSTANCE_NAME: ${COMPOSE_PROJECT_NAME:-lendloop}
+      INSTANCE_SECRET: ${INSTANCE_SECRET:-}
+      CONVEX_CLOUD_ORIGIN: http://localhost:${CONVEX_PORT:-3210}
+      CONVEX_SITE_ORIGIN: http://localhost:${CONVEX_SITE_PORT:-3211}
+      DISABLE_BEACON: "true"
+    ports:
+      - "${CONVEX_PORT:-3210}:3210"
+      - "${CONVEX_SITE_PORT:-3211}:3211"
+    healthcheck:
+      test: curl -f http://localhost:3210/version
+      interval: 5s
+      start_period: 10s
+
+  convex-dashboard:
+    image: ghcr.io/convex/convex-dashboard:latest
+    environment:
+      TZ: UTC
+      NEXT_PUBLIC_DEPLOYMENT_URL: http://localhost:${CONVEX_PORT:-3210}
+    ports:
+      - "${CONVEX_DASHBOARD_PORT:-6791}:6791"
+    depends_on:
+      convex-backend:
+        condition: service_healthy
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    environment:
+      TZ: UTC
+      GENERIC_TIMEZONE: UTC
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      NODE_FUNCTION_ALLOW_BUILTIN: crypto
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_SECURE_COOKIE: "false"
+      N8N_LISTEN_ADDRESS: 0.0.0.0
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Set N8N_ENCRYPTION_KEY in the env file}
+      LENDLOOP_TO_N8N_SECRET: ${LENDLOOP_TO_N8N_SECRET:-}
+      N8N_TO_LENDLOOP_SECRET: ${N8N_TO_LENDLOOP_SECRET:-}
+      CONVEX_HTTP_BASE_URL: http://convex-backend:3211
+      MAIL_FROM: ${MAIL_FROM:-LendLoop <hello@lendloop.test>}
+    volumes:
+      - n8n-data:/home/node/.n8n
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+
+  n8n-setup:
+    image: docker.n8n.io/n8nio/n8n:latest
+    profiles: ["setup"]
+    entrypoint: ["/bin/sh", "/setup/setup.sh"]
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Set N8N_ENCRYPTION_KEY in the env file}
+      TZ: UTC
+      GENERIC_TIMEZONE: UTC
+      MAIL_FROM: ${MAIL_FROM:-LendLoop <hello@lendloop.test>}
+    volumes:
+      - n8n-data:/home/node/.n8n
+      - ./n8n/workflows:/workflows:ro
+      - ./n8n/setup.sh:/setup/setup.sh:ro
+
+  mailpit:
+    image: axllent/mailpit:latest
+    environment:
+      TZ: UTC
+    ports:
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+
+  e2e:
+    build:
+      context: .
+      dockerfile: Dockerfile.e2e
+    profiles: ["test"]
+    user: *uid
+    network_mode: host
+    working_dir: /app
+    volumes:
+      - .:/app
+    environment:
+      TZ: UTC
+      HOME: /tmp
+      E2E_BASE_URL: http://localhost:${WEB_PORT:-3000}
+      CLERK_SECRET_KEY: ${CLERK_SECRET_KEY:-}
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:-}
+      # Signed-in specs reset their fixture through `npx convex run testing:resetE2E`.
+      CONVEX_SELF_HOSTED_URL: http://localhost:${CONVEX_PORT:-3210}
+      CONVEX_SELF_HOSTED_ADMIN_KEY: ${CONVEX_SELF_HOSTED_ADMIN_KEY:-}
+
+volumes:
+  convex-data:
+  n8n-data:
+
+# Docker's default address pools are exhausted on the dev machine, so each project
+# uses its own fixed subnet (NETWORK_SUBNET; .env.test sets a different one).
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${NETWORK_SUBNET:-10.231.40.0/24}
